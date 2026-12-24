@@ -1,0 +1,57 @@
+{
+  "id": "isengard-dark",
+  "label": "Isengard",
+  "mode": "dark",
+  "seeds": {
+    "background": "#0b0c10",
+    "foreground": "#e4e7ee",
+    "primary": "#f26a21",
+    "primaryForeground": "#0f0704",
+    "codeForeground": "#f2cb80",
+    "sidebar": "#101218",
+    "card": "#151820",
+    "homeGlow": "#f26a2128",
+    "border": "#a4b0c41f",
+    "cardBorder": "#a4b0c429",
+    "link": "#86bce6",
+    "success": "#74c994",
+    "warning": "#f2b852",
+    "error": "#f26d6b",
+    "sidebarStrong": "#08090d",
+    "cardStrong": "#1b1f2a",
+    "borderStrong": "#b4c2d845",
+    "cardBorderStrong": "#c2d0e654"
+  },
+  "syntax": {
+    "comment": "#7f8899",
+    "punctuation": "#9ba3b2",
+    "property": "#86bce6",
+    "deleted": "#f26d6b",
+    "inserted": "#74c994",
+    "tag": "#f27a38",
+    "constant": "#f2b852",
+    "number": "#f59e56",
+    "string": "#8fd1a2",
+    "attrName": "#ebd086",
+    "builtin": "#76c4d4",
+    "operator": "#d49c6e",
+    "variable": "#e4e7ee",
+    "attrValue": "#8fd1a2",
+    "keyword": "#c49eeb",
+    "function": "#f5914a",
+    "className": "#f2cb80",
+    "regex": "#e386a2"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/isengard-dark-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/isengard-dark-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.76
+    }
+  }
+}
