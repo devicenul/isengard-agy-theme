@@ -20,11 +20,11 @@
       <feGaussianBlur in="textured" stdDeviation="1.8"/>
     </filter>
     <filter id="dayRichness" color-interpolation-filters="sRGB">
-      <feColorMatrix type="saturate" values="1.12" result="sat"/>
+      <feColorMatrix type="saturate" values="1.20" result="sat"/>
       <feComponentTransfer in="sat">
-        <feFuncR type="linear" slope="0.93" intercept="-0.01"/>
-        <feFuncG type="linear" slope="0.94" intercept="-0.01"/>
-        <feFuncB type="linear" slope="0.92" intercept="-0.01"/>
+        <feFuncR type="linear" slope="0.86" intercept="-0.02"/>
+        <feFuncG type="linear" slope="0.87" intercept="-0.02"/>
+        <feFuncB type="linear" slope="0.86" intercept="-0.02"/>
       </feComponentTransfer>
     </filter>
 
@@ -49,6 +49,11 @@
       <stop offset="35%" stop-color="#f2440c" stop-opacity="0.68"/>
       <stop offset="72%" stop-color="#9e1602" stop-opacity="0.28"/>
       <stop offset="100%" stop-color="#3a0400" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="torchHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ffe094" stop-opacity="0.92"/>
+      <stop offset="38%" stop-color="#ff7a1c" stop-opacity="0.44"/>
+      <stop offset="100%" stop-color="#b82406" stop-opacity="0"/>
     </radialGradient>
 
     <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -151,6 +156,36 @@
     .crebain-a { animation: crebainA 28s ease-in-out infinite; }
     .crebain-b { animation: crebainB 31s ease-in-out infinite; }
     .wing-beat { transform-box: fill-box; transform-origin: center; animation: wingBeat 0.55s ease-in-out infinite; }
+    @keyframes torchFlicker {
+      0%, 100% { opacity: 0.68; transform: scale(0.92); }
+      35% { opacity: 1; transform: scale(1.1); }
+      68% { opacity: 0.76; transform: scale(0.96); }
+    }
+    @keyframes torchPatrol1 {
+      0% { transform: translate(598px, 682px); opacity: 0; }
+      10% { opacity: 0.94; }
+      52% { transform: translate(626px, 578px); opacity: 0.94; }
+      88% { opacity: 0.9; }
+      100% { transform: translate(532px, 544px); opacity: 0; }
+    }
+    @keyframes torchPatrol2 {
+      0% { transform: translate(742px, 556px); opacity: 0; }
+      12% { opacity: 0.92; }
+      55% { transform: translate(818px, 610px); opacity: 0.92; }
+      88% { opacity: 0.88; }
+      100% { transform: translate(768px, 696px); opacity: 0; }
+    }
+    @keyframes torchPatrol3 {
+      0% { transform: translate(295px, 478px); opacity: 0; }
+      12% { opacity: 0.84; }
+      86% { opacity: 0.84; }
+      100% { transform: translate(565px, 466px); opacity: 0; }
+    }
+    .torch-flicker { transform-box: fill-box; transform-origin: center; animation: torchFlicker 2.1s ease-in-out infinite; }
+    .torch-flicker-2 { transform-box: fill-box; transform-origin: center; animation: torchFlicker 2.7s ease-in-out infinite -0.9s; }
+    .torch-patrol-1 { animation: torchPatrol1 38s linear infinite; }
+    .torch-patrol-2 { animation: torchPatrol2 44s linear infinite -15s; }
+    .torch-patrol-3 { animation: torchPatrol3 52s linear infinite -27s; }
     .moth-a { animation: mothA 16s ease-in-out infinite; }
     .moth-b { animation: mothB 18s ease-in-out infinite; }
     .moth-flap { transform-box: fill-box; transform-origin: center; animation: mothFlap 0.34s ease-in-out infinite; }
