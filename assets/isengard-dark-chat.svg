@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1344 756" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <filter id="blurGlow" x="-40%" y="-40%" width="180%" height="180%">
+    <filter id="blurGlow" x="-90%" y="-40%" width="280%" height="180%">
       <feGaussianBlur stdDeviation="6.5"/>
     </filter>
     <filter id="blurTight" x="-30%" y="-30%" width="160%" height="160%">
@@ -34,17 +34,39 @@
       <stop offset="82%" stop-color="#161a22" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#0b0c10" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="forgeRimWash" cx="50%" cy="54%" r="50%">
+      <stop offset="0%" stop-color="#ff6a18" stop-opacity="0.54"/>
+      <stop offset="48%" stop-color="#d93808" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#4a0800" stop-opacity="0"/>
+    </radialGradient>
     <radialGradient id="forgeGlow" cx="50%" cy="56%" r="50%">
-      <stop offset="0%" stop-color="#ffaa3b" stop-opacity="0.92"/>
-      <stop offset="35%" stop-color="#f2440c" stop-opacity="0.68"/>
-      <stop offset="72%" stop-color="#9e1602" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="#ffaa3b" stop-opacity="0.90"/>
+      <stop offset="35%" stop-color="#ff6a18" stop-opacity="0.64"/>
+      <stop offset="72%" stop-color="#9e1602" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="#3a0400" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="forgeThroat" cx="50%" cy="52%" r="50%">
+      <stop offset="0%" stop-color="#fff0b8" stop-opacity="0.96"/>
+      <stop offset="36%" stop-color="#ffb84d" stop-opacity="0.68"/>
+      <stop offset="74%" stop-color="#ff6a18" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#a61e04" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="smokeUnderlit" cx="50%" cy="78%" r="54%">
+      <stop offset="0%" stop-color="#ff7e28" stop-opacity="0.46"/>
+      <stop offset="46%" stop-color="#d9420e" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#4a0c02" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="torchHalo" cx="50%" cy="50%" r="50%">
       <stop offset="0%" stop-color="#ffe094" stop-opacity="0.92"/>
       <stop offset="38%" stop-color="#ff7a1c" stop-opacity="0.44"/>
       <stop offset="100%" stop-color="#b82406" stop-opacity="0"/>
     </radialGradient>
+    <radialGradient id="torchGroundPool" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#ff9a3d" stop-opacity="0.42"/>
+      <stop offset="52%" stop-color="#d9480c" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#5c1204" stop-opacity="0"/>
+    </radialGradient>
+
 
     <radialGradient id="chatVignette" cx="50%" cy="48%" r="74%">
       <stop offset="0%" stop-color="#0b0c10" stop-opacity="0.14"/>
@@ -126,6 +148,21 @@
       52% { transform: scaleY(0.96); }
       74%, 88% { transform: scaleY(0.86); }
     }
+    @keyframes pitThroat {
+      0%, 100% { opacity: 0.62; transform: scale(0.94); }
+      34% { opacity: 1; transform: scale(1.09); }
+      62% { opacity: 0.70; transform: scale(0.97); }
+      82% { opacity: 0.96; transform: scale(1.05); }
+    }
+    @keyframes smokeBounce {
+      0%, 100% { opacity: 0.48; transform: translateY(2px) scale(0.96); }
+      44% { opacity: 0.92; transform: translateY(-4px) scale(1.06); }
+      76% { opacity: 0.60; transform: translateY(-1px) scale(1.00); }
+    }
+    @keyframes torchBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-1.1px); }
+    }
     @keyframes torchFlicker {
       0%, 100% { opacity: 0.68; transform: scale(0.92); }
       35% { opacity: 1; transform: scale(1.1); }
@@ -150,6 +187,8 @@
     .pit-a { animation: pitA 5.3s ease-in-out infinite; }
     .pit-b { animation: pitB 6.7s ease-in-out infinite; }
     .pit-c { animation: pitC 5.9s ease-in-out infinite; }
+    .pit-throat { transform-box: fill-box; transform-origin: center; animation: pitThroat 1.97s ease-in-out infinite; }
+    .smoke-bounce { transform-box: fill-box; transform-origin: center; animation: smokeBounce 5.3s ease-in-out infinite; }
     .foundry-smoke-a { animation: foundrySmokeA 21.1s ease-out infinite; }
     .foundry-smoke-b { animation: foundrySmokeB 27.1s ease-out infinite; }
     .ember-a { transform-box: fill-box; transform-origin: center; animation: emberRiseA 10.1s ease-out infinite; }
@@ -157,16 +196,20 @@
     .crebain-a { animation: crebainA 29s ease-in-out infinite; }
     .crebain-b { animation: crebainB 31s ease-in-out infinite; }
     .wing-beat { transform-box: fill-box; transform-origin: center; animation: wingBeat 0.53s ease-in-out infinite; }
+    .torch-bob { animation: torchBob 0.73s ease-in-out infinite; }
     .torch-flicker { transform-box: fill-box; transform-origin: center; animation: torchFlicker 2.11s ease-in-out infinite; }
     .torch-flicker-2 { transform-box: fill-box; transform-origin: center; animation: torchFlicker 2.69s ease-in-out infinite -0.9s; }
     .torch-patrol-1 { animation: torchPatrol1 37s linear infinite -11s; }
-    .torch-patrol-2 { animation: torchPatrol2 47s linear infinite -19s; }
+    .torch-patrol-2 { animation: torchPatrol2 31s linear infinite -17s; }
+
 
 
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
       .pit-a, .pit-b, .pit-c { opacity: 0.46; }
+      .pit-throat { opacity: 0.72; transform: scale(1); }
+      .smoke-bounce { opacity: 0.54; transform: none; }
       .cloud-1 { transform: translateX(180px); opacity: 0.78; }
       .cloud-2 { transform: translateX(760px); opacity: 0.65; }
       .foundry-smoke-a, .foundry-smoke-b { transform: translate(12px, -64px) scale(1.25); opacity: 0.28; }
@@ -210,30 +253,40 @@
       <g transform="translate(445,490)"><ellipse cx="0" cy="0" rx="54.9" ry="28.8" fill="url(#smokeGrad)" class="foundry-smoke-b" style="animation-duration:19.7s;animation-delay:-6.1s"/></g>
       <g transform="translate(935,636)"><ellipse cx="0" cy="0" rx="79.5" ry="46.1" fill="url(#smokeGrad)" class="foundry-smoke-a" style="animation-duration:21.1s;animation-delay:-10.8s"/></g>
       <g transform="translate(855,493)"><ellipse cx="0" cy="0" rx="52.6" ry="27.4" fill="url(#smokeGrad)" class="foundry-smoke-b" style="animation-duration:18.7s;animation-delay:-15.5s"/></g></g>
-    <g id="forge-glows" style="mix-blend-mode:screen"><g class="pit-a" style="animation-duration:5.3s;animation-delay:-0.6s"><ellipse cx="405" cy="648" rx="138" ry="62" fill="url(#forgeGlow)"/><ellipse cx="405" cy="654" rx="71.8" ry="27.9" fill="#ff9436" opacity="0.58" filter="url(#blurGlow)"/></g>
-      <g class="pit-b" style="animation-duration:6.7s;animation-delay:-3.4s"><ellipse cx="445" cy="502" rx="98" ry="40" fill="url(#forgeGlow)"/><ellipse cx="445" cy="508" rx="51.0" ry="18.0" fill="#ff9436" opacity="0.58" filter="url(#blurGlow)"/></g>
-      <g class="pit-c" style="animation-duration:5.9s;animation-delay:-2.1s"><ellipse cx="935" cy="648" rx="142" ry="64" fill="url(#forgeGlow)"/><ellipse cx="935" cy="654" rx="73.8" ry="28.8" fill="#ff9436" opacity="0.58" filter="url(#blurGlow)"/></g>
-      <g class="pit-a" style="animation-duration:7.3s;animation-delay:-4.9s"><ellipse cx="855" cy="505" rx="94" ry="38" fill="url(#forgeGlow)"/><ellipse cx="855" cy="511" rx="48.9" ry="17.1" fill="#ff9436" opacity="0.58" filter="url(#blurGlow)"/></g></g>
+    <g id="forge-smoke-bounce" opacity="0.34" style="mix-blend-mode:screen"><ellipse cx="405" cy="595.3" rx="93.8" ry="54.6" fill="url(#smokeUnderlit)" class="smoke-bounce" style="animation-duration:4.7s;animation-delay:-1.3s"/>
+      <ellipse cx="445" cy="468.0" rx="66.6" ry="35.2" fill="url(#smokeUnderlit)" class="smoke-bounce" style="animation-duration:6.1s;animation-delay:-2.9s"/>
+      <ellipse cx="935" cy="593.6" rx="96.6" ry="56.3" fill="url(#smokeUnderlit)" class="smoke-bounce" style="animation-duration:5.3s;animation-delay:-3.7s"/>
+      <ellipse cx="855" cy="472.7" rx="63.9" ry="33.4" fill="url(#smokeUnderlit)" class="smoke-bounce" style="animation-duration:6.7s;animation-delay:-4.3s"/></g>
+    <g id="forge-glows" style="mix-blend-mode:screen"><g class="pit-a" style="animation-duration:5.3s;animation-delay:-0.6s"><ellipse cx="405" cy="648" rx="157.3" ry="69.4" fill="url(#forgeRimWash)"/><ellipse cx="405" cy="648" rx="138" ry="62" fill="url(#forgeGlow)"/></g>
+      <g class="pit-b" style="animation-duration:6.7s;animation-delay:-3.4s"><ellipse cx="445" cy="502" rx="111.7" ry="44.8" fill="url(#forgeRimWash)"/><ellipse cx="445" cy="502" rx="98" ry="40" fill="url(#forgeGlow)"/></g>
+      <g class="pit-c" style="animation-duration:5.9s;animation-delay:-2.1s"><ellipse cx="935" cy="648" rx="161.9" ry="71.7" fill="url(#forgeRimWash)"/><ellipse cx="935" cy="648" rx="142" ry="64" fill="url(#forgeGlow)"/></g>
+      <g class="pit-a" style="animation-duration:7.3s;animation-delay:-4.9s"><ellipse cx="855" cy="505" rx="107.2" ry="42.6" fill="url(#forgeRimWash)"/><ellipse cx="855" cy="505" rx="94" ry="38" fill="url(#forgeGlow)"/></g></g>
+    <g id="forge-throats" opacity="0.46" style="mix-blend-mode:screen"><ellipse cx="405" cy="654" rx="55.2" ry="21.1" fill="url(#forgeThroat)" filter="url(#blurGlow)" class="pit-throat" style="animation-duration:1.73s;animation-delay:-0.41s"/>
+      <ellipse cx="445" cy="508" rx="39.2" ry="13.6" fill="url(#forgeThroat)" filter="url(#blurGlow)" class="pit-throat" style="animation-duration:1.97s;animation-delay:-1.13s"/>
+      <ellipse cx="935" cy="654" rx="56.8" ry="21.8" fill="url(#forgeThroat)" filter="url(#blurGlow)" class="pit-throat" style="animation-duration:2.11s;animation-delay:-0.77s"/>
+      <ellipse cx="855" cy="511" rx="37.6" ry="12.9" fill="url(#forgeThroat)" filter="url(#blurGlow)" class="pit-throat" style="animation-duration:2.39s;animation-delay:-1.61s"/></g>
     <g id="forge-sparks" style="mix-blend-mode:screen" filter="url(#blurTight)"><circle cx="385" cy="635" r="1.5" fill="#ff9638" class="ember-a" style="animation-duration:9.7s;animation-delay:-1.2s"/>
       <circle cx="448" cy="498" r="1.1" fill="#ff9638" class="ember-a" style="animation-duration:10.7s;animation-delay:-2.9s"/>
       <circle cx="955" cy="652" r="1.3" fill="#ff9638" class="ember-a" style="animation-duration:12.7s;animation-delay:-6.2s"/></g>
 
     <!-- 5. Tiny Moving Orc Torch Patrols Around the Ring Road and War-Pits -->
     
-    <g id="isengard-torches" style="mix-blend-mode:screen" opacity="0.62">
-      <!-- Patrol 1: Moving along the central muddy causeway toward the front-left pit -->
+    <g id="isengard-torches" opacity="0.62">
+      <!-- Patrol 1: Standard 5-orc patrol (2 torches) along the central muddy causeway -->
       <g class="torch-patrol-1">
-        <circle cx="0" cy="0" r="10" fill="url(#torchHalo)" class="torch-flicker" style="animation-duration:1.93s;animation-delay:-0.35s"/>
-        <circle cx="0" cy="0" r="1.8" fill="#ffd482" class="torch-flicker" style="animation-duration:1.93s;animation-delay:-0.35s"/>
-        <circle cx="-12" cy="4" r="8" fill="url(#torchHalo)" class="torch-flicker-2" style="animation-duration:2.57s;animation-delay:-1.25s"/>
-        <circle cx="-12" cy="4" r="1.4" fill="#ffb85c" class="torch-flicker-2" style="animation-duration:2.57s;animation-delay:-1.25s"/>
+        <g transform="translate(0.0,1.5)"><g class="torch-bob" style="animation-duration:0.72s;animation-delay:-0.00s"><ellipse cx="0" cy="1.9" rx="1.23" ry="1.99" fill="#0a0c12" opacity="0.88"/></g></g><g transform="translate(-5.5,3.2)"><g class="torch-bob" style="animation-duration:0.76s;animation-delay:-0.23s"><ellipse cx="0" cy="1.9" rx="1.23" ry="1.99" fill="#0a0c12" opacity="0.88"/></g></g><g transform="translate(-10.5,1.8)"><g class="torch-bob" style="animation-duration:0.80s;animation-delay:-0.46s"><ellipse cx="0" cy="1.9" rx="1.23" ry="1.99" fill="#0a0c12" opacity="0.88"/></g></g><g transform="translate(-15.5,4.2)"><g class="torch-bob" style="animation-duration:0.72s;animation-delay:-0.69s"><ellipse cx="0" cy="1.9" rx="1.23" ry="1.99" fill="#0a0c12" opacity="0.88"/></g></g><g transform="translate(-20.0,2.6)"><g class="torch-bob" style="animation-duration:0.76s;animation-delay:-0.17s"><ellipse cx="0" cy="1.9" rx="1.23" ry="1.99" fill="#0a0c12" opacity="0.88"/></g></g>
+        <g style="mix-blend-mode:screen">
+          <ellipse cx="0" cy="5.5" rx="18" ry="6.2" fill="url(#torchGroundPool)" class="torch-flicker" style="animation-duration:1.93s;animation-delay:-0.35s"/>
+          <g transform="translate(0.0,0.0)"><g class="torch-bob" style="animation-duration:0.71s;animation-delay:-0.14s"><circle cx="0" cy="0" r="10" fill="url(#torchHalo)" class="torch-flicker" style="animation-duration:1.93s;animation-delay:-0.35s"/><circle cx="0" cy="0" r="1.8" fill="#ffd482" class="torch-flicker" style="animation-duration:1.93s;animation-delay:-0.35s"/></g></g><g transform="translate(-13.0,3.5)"><g class="torch-bob" style="animation-duration:0.79s;animation-delay:-0.43s"><circle cx="0" cy="0" r="8" fill="url(#torchHalo)" class="torch-flicker-2" style="animation-duration:2.57s;animation-delay:-1.25s"/><circle cx="0" cy="0" r="1.4" fill="#ffb85c" class="torch-flicker-2" style="animation-duration:2.57s;animation-delay:-1.25s"/></g></g>
+        </g>
       </g>
-      <!-- Patrol 2: Moving along the right ring road past the front-right war-pit -->
+      <!-- Patrol 2: 3-orc scout pair (single torch) along the right ring road -->
       <g class="torch-patrol-2">
-        <circle cx="0" cy="0" r="9.5" fill="url(#torchHalo)" class="torch-flicker-2" style="animation-duration:2.41s;animation-delay:-0.88s"/>
-        <circle cx="0" cy="0" r="1.7" fill="#ffd482" class="torch-flicker-2" style="animation-duration:2.41s;animation-delay:-0.88s"/>
-        <circle cx="11" cy="3" r="7.5" fill="url(#torchHalo)" class="torch-flicker" style="animation-duration:2.11s;animation-delay:-1.42s"/>
-        <circle cx="11" cy="3" r="1.3" fill="#ffa84d" class="torch-flicker" style="animation-duration:2.11s;animation-delay:-1.42s"/>
+        <g transform="translate(0.0,1.5)"><g class="torch-bob" style="animation-duration:0.72s;animation-delay:-0.00s"><ellipse cx="0" cy="1.8" rx="1.14" ry="1.85" fill="#0a0c12" opacity="0.88"/></g></g><g transform="translate(7.5,3.8)"><g class="torch-bob" style="animation-duration:0.76s;animation-delay:-0.23s"><ellipse cx="0" cy="1.8" rx="1.14" ry="1.85" fill="#0a0c12" opacity="0.88"/></g></g><g transform="translate(13.5,1.2)"><g class="torch-bob" style="animation-duration:0.80s;animation-delay:-0.46s"><ellipse cx="0" cy="1.8" rx="1.14" ry="1.85" fill="#0a0c12" opacity="0.88"/></g></g>
+        <g style="mix-blend-mode:screen">
+          <ellipse cx="0" cy="5.0" rx="15" ry="5.2" fill="url(#torchGroundPool)" class="torch-flicker-2" style="animation-duration:2.41s;animation-delay:-0.88s"/>
+          <g transform="translate(0.0,0.0)"><g class="torch-bob" style="animation-duration:0.68s;animation-delay:-0.29s"><circle cx="0" cy="0" r="9.2" fill="url(#torchHalo)" class="torch-flicker-2" style="animation-duration:2.41s;animation-delay:-0.88s"/><circle cx="0" cy="0" r="1.65" fill="#ffd482" class="torch-flicker-2" style="animation-duration:2.41s;animation-delay:-0.88s"/></g></g>
+        </g>
       </g>
     </g>
   </g>
