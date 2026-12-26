@@ -51,7 +51,7 @@
     "chat": {
       "src": "assets/isengard-dark-chat.svg",
       "rendering": "auto",
-      "opacity": 0.76
+      "opacity": 0.64
     }
   }
 }
