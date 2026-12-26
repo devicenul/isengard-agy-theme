@@ -242,18 +242,17 @@ def build_war_pits(is_home: bool) -> str:
         for x, y, r, dur, delay, cls in selected_embers
     ]
 
-    # Home-only rare bellows / slag-pour flares (37s & 53s), Orthanc obsidian rim-reflection, flare spark bursts & heat-shimmer haze
-    flare_xml = ""
-    if is_home:
-        flare_xml = """
-    <g id="forge-flares" style="mix-blend-mode:screen">
-      <!-- Rare 37s slag-pour flare on front-left pit + warm orange rim-reflection on Orthanc lower-left face -->
+    # Rare bellows / slag-pour flares (29s & 41s), Orthanc obsidian rim-reflection, flare spark bursts & heat-shimmer haze
+    calm_cls = "" if is_home else ' class="calm-hide"'
+    flare_xml = f"""
+    <g id="forge-flares" style="mix-blend-mode:screen"{calm_cls}>
+      <!-- Rare 29s slag-pour flare on front-left pit + warm orange rim-reflection on Orthanc lower-left face -->
       <ellipse cx="405" cy="642" rx="164" ry="78" fill="url(#forgeThroat)" class="pit-flare-1"/>
       <path d="M 612 478 L 626 335 L 642 342 L 632 482 Z" fill="url(#orthancRimFlareL)" filter="url(#blurGlow)" class="orthanc-flare-1"/>
-      <!-- Rare 53s bellows surge on front-right pit + warm orange rim-reflection on Orthanc lower-right face -->
+      <!-- Rare 41s bellows surge on front-right pit + warm orange rim-reflection on Orthanc lower-right face -->
       <ellipse cx="935" cy="642" rx="170" ry="80" fill="url(#forgeThroat)" class="pit-flare-2"/>
       <path d="M 730 478 L 716 335 L 700 342 L 710 482 Z" fill="url(#orthancRimFlareR)" filter="url(#blurGlow)" class="orthanc-flare-2"/>
-      <!-- Quick burst of extra sparks synced to the 37s & 53s flares (unfiltered so translated sparks never clip) -->
+      <!-- Quick burst of extra sparks synced to the 29s & 41s flares (unfiltered so translated sparks never clip) -->
       <g>
         <circle cx="394" cy="634" r="1.7" fill="#ffe29a" class="flare-spark-1a"/>
         <circle cx="416" cy="638" r="1.4" fill="#ffb85c" class="flare-spark-1b"/>
@@ -262,7 +261,7 @@ def build_war_pits(is_home: bool) -> str:
         <circle cx="948" cy="636" r="1.3" fill="#ffb85c" class="flare-spark-2b"/>
       </g>
     </g>
-    <g id="heat-shimmer" style="mix-blend-mode:screen">
+    <g id="heat-shimmer" style="mix-blend-mode:screen"{calm_cls}>
       <!-- Subtle vertical opacity ripple right above the brightest front pit rims -->
       <ellipse cx="405" cy="596" rx="82" ry="14" fill="url(#heatShimmerGrad)" class="shimmer-a"/>
       <ellipse cx="405" cy="580" rx="68" ry="12" fill="url(#heatShimmerGrad)" class="shimmer-b"/>
@@ -278,7 +277,7 @@ def build_war_pits(is_home: bool) -> str:
         f'    <g id="forge-smoke-bounce" opacity="{bounce_op}" style="mix-blend-mode:screen">' + "\n      ".join(bounces) + "</g>\n"
         '    <g id="forge-glows" style="mix-blend-mode:screen">' + "\n      ".join(glows) + "</g>\n"
         f'    <g id="forge-throats" opacity="{throat_op}" style="mix-blend-mode:screen">' + "\n      ".join(throats) + "</g>\n"
-        '    <g id="forge-sparks" style="mix-blend-mode:screen" filter="url(#blurTight)">' + "\n      ".join(sparks) + "</g>"
+        '    <g id="forge-sparks" style="mix-blend-mode:screen">' + "\n      ".join(sparks) + "</g>"
         + flare_xml
     )
 
@@ -339,22 +338,21 @@ def build_orc_torches(is_home: bool) -> str:
     p2_pool = '<ellipse cx="0" cy="5.0" rx="15" ry="5.2" fill="url(#torchGroundPool)" class="torch-flicker-2" style="animation-duration:2.41s;animation-delay:-0.88s"/>'
     p2_torches = _torch(0, 0, 9.2, 1.65, "#ffd482", "torch-flicker-2", 2.41, -0.88, 0.68, -0.29)
 
-    # Patrol 3 (Home only): Rare larger Uruk-hai column (3 torches, 9 Uruk-hai) marching along upper ring road
-    patrol_3 = ""
-    if is_home:
-        p3_orcs = _orc_dots(
-            [(0, 1.2), (-4.5, 2.8), (-9.0, 1.0), (-13.5, 2.6), (-18.0, 1.2), (-22.5, 2.8), (-27.0, 1.0), (-31.5, 2.6), (-36.0, 1.4)],
-            sc=0.82,
-        )
-        p3_pool = '<ellipse cx="0" cy="4.2" rx="15" ry="4.8" fill="url(#torchGroundPool)" class="torch-flicker" style="animation-duration:2.29s;animation-delay:-0.55s"/>'
-        p3_torches = (
-            _torch(0, 0, 7.8, 1.3, "#ffc870", "torch-flicker", 2.29, -0.55, 0.74, -0.19)
-            + _torch(-16, 1.2, 6.8, 1.15, "#ffad52", "torch-flicker-2", 2.83, -1.75, 0.82, -0.51)
-            + _torch(-32, 1.5, 6.2, 1.05, "#ffa046", "torch-flicker", 2.11, -0.97, 0.77, -0.34)
-        )
-        patrol_3 = f"""
+    # Patrol 3: Rare larger Uruk-hai column (3 torches, 9 Uruk-hai) marching along upper ring road
+    p3_orcs = _orc_dots(
+        [(0, 1.2), (-4.5, 2.8), (-9.0, 1.0), (-13.5, 2.6), (-18.0, 1.2), (-22.5, 2.8), (-27.0, 1.0), (-31.5, 2.6), (-36.0, 1.4)],
+        sc=0.82,
+    )
+    p3_pool = '<ellipse cx="0" cy="4.2" rx="15" ry="4.8" fill="url(#torchGroundPool)" class="torch-flicker" style="animation-duration:2.29s;animation-delay:-0.55s"/>'
+    p3_torches = (
+        _torch(0, 0, 7.8, 1.3, "#ffc870", "torch-flicker", 2.29, -0.55, 0.74, -0.19)
+        + _torch(-16, 1.2, 6.8, 1.15, "#ffad52", "torch-flicker-2", 2.83, -1.75, 0.82, -0.51)
+        + _torch(-32, 1.5, 6.2, 1.05, "#ffa046", "torch-flicker", 2.11, -0.97, 0.77, -0.34)
+    )
+    p3_calm_suffix = "" if is_home else " calm-hide"
+    patrol_3 = f"""
       <!-- Patrol 3: Rare larger Uruk-hai column (3 torches) marching behind the back-left pit -->
-      <g class="torch-patrol-3">
+      <g class="torch-patrol-3{p3_calm_suffix}">
         {p3_orcs}
         <g style="mix-blend-mode:screen">
           {p3_pool}
@@ -478,58 +476,42 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
         pit_rm = 0.86 if is_home else 0.46
         crebain_op = "0.88" if is_home else "0.58"
 
-        lightning_def = (
-            """    <radialGradient id="lightningGlow" cx="50%" cy="42%" r="55%">
+        calm_cls = "" if is_home else ' class="calm-hide"'
+        lightning_def = """    <radialGradient id="lightningGlow" cx="50%" cy="42%" r="55%">
       <stop offset="0%" stop-color="#dcecff" stop-opacity="0.92"/>
       <stop offset="45%" stop-color="#8eb8e8" stop-opacity="0.46"/>
       <stop offset="100%" stop-color="#3a5275" stop-opacity="0"/>
     </radialGradient>"""
-            if is_home
-            else ""
-        )
-        lightning_fx = (
-            """
-    <!-- 2a. Rare Faint Storm-Sheet Lightning Behind Orthanc (Home only) -->
-    <g id="storm-lightning" mask="url(#behindOrthancMask)" style="mix-blend-mode:screen">
+        lightning_fx = f"""
+    <!-- 2a. Storm-Sheet Lightning Behind Orthanc -->
+    <g id="storm-lightning" mask="url(#behindOrthancMask)" style="mix-blend-mode:screen"{calm_cls}>
       <ellipse cx="420" cy="145" rx="310" ry="125" fill="url(#lightningGlow)" class="storm-flash-1"/>
       <ellipse cx="940" cy="130" rx="290" ry="118" fill="url(#lightningGlow)" class="storm-flash-2"/>
     </g>"""
-            if is_home
-            else ""
-        )
-        lightning_css = (
-            """    @keyframes stormFlash1 {
-      0%, 84%, 100% { opacity: 0; }
-      86% { opacity: 0.11; }
-      87.5% { opacity: 0.03; }
-      89% { opacity: 0.09; }
-      92% { opacity: 0; }
+        lightning_css = """    @keyframes stormFlash1 {
+      0%, 78%, 100% { opacity: 0; }
+      81% { opacity: 0.28; }
+      83% { opacity: 0.07; }
+      85.5% { opacity: 0.24; }
+      90% { opacity: 0; }
     }
     @keyframes stormFlash2 {
-      0%, 88%, 100% { opacity: 0; }
-      90% { opacity: 0.10; }
-      91.5% { opacity: 0.02; }
-      93% { opacity: 0.12; }
-      96% { opacity: 0; }
+      0%, 80%, 100% { opacity: 0; }
+      83% { opacity: 0.25; }
+      85% { opacity: 0.06; }
+      87.5% { opacity: 0.30; }
+      92% { opacity: 0; }
     }
-    .storm-flash-1 { animation: stormFlash1 47s ease-out infinite -19s; }
-    .storm-flash-2 { animation: stormFlash2 59s ease-out infinite -41s; }"""
-            if is_home
-            else ""
-        )
-        patrol_3_css = (
-            """    @keyframes torchPatrol3 {
+    .storm-flash-1 { animation: stormFlash1 31s ease-out infinite -19s; }
+    .storm-flash-2 { animation: stormFlash2 41s ease-out infinite -27s; }"""
+        patrol_3_css = """    @keyframes torchPatrol3 {
       0% { transform: translate(295px, 478px); opacity: 0; }
       10% { opacity: 0.86; }
       88% { opacity: 0.86; }
       100% { transform: translate(585px, 464px); opacity: 0; }
     }
     .torch-patrol-3 { animation: torchPatrol3 71s linear infinite -29s; }"""
-            if is_home
-            else ""
-        )
-        flare_def = (
-            """    <linearGradient id="orthancRimFlareL" x1="0%" y1="100%" x2="100%" y2="0%">
+        flare_def = """    <linearGradient id="orthancRimFlareL" x1="0%" y1="100%" x2="100%" y2="0%">
       <stop offset="0%" stop-color="#ff8c2e" stop-opacity="0.72"/>
       <stop offset="55%" stop-color="#ff5e14" stop-opacity="0.34"/>
       <stop offset="100%" stop-color="#b82406" stop-opacity="0"/>
@@ -544,82 +526,85 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       <stop offset="58%" stop-color="#ff6a18" stop-opacity="0.14"/>
       <stop offset="100%" stop-color="#ff4808" stop-opacity="0"/>
     </radialGradient>"""
-            if is_home
-            else ""
-        )
-        flare_css = (
-            """    @keyframes pitFlare1 {
-      0%, 84%, 100% { opacity: 0; transform: scale(0.92); }
-      88% { opacity: 0.52; transform: scale(1.06); }
-      91% { opacity: 0.72; transform: scale(1.12); }
-      95% { opacity: 0.24; transform: scale(1.02); }
+        flare_css = """    @keyframes pitFlare1 {
+      0%, 74%, 100% { opacity: 0; transform: scale(0.92); }
+      80% { opacity: 0.56; transform: scale(1.06); }
+      85% { opacity: 0.76; transform: scale(1.12); }
+      93% { opacity: 0.24; transform: scale(1.02); }
     }
     @keyframes pitFlare2 {
-      0%, 86%, 100% { opacity: 0; transform: scale(0.92); }
-      90% { opacity: 0.48; transform: scale(1.05); }
-      93% { opacity: 0.68; transform: scale(1.10); }
-      97% { opacity: 0.20; transform: scale(1.00); }
+      0%, 76%, 100% { opacity: 0; transform: scale(0.92); }
+      82% { opacity: 0.52; transform: scale(1.05); }
+      87% { opacity: 0.72; transform: scale(1.10); }
+      94% { opacity: 0.20; transform: scale(1.00); }
     }
     @keyframes orthancRimFlare1 {
-      0%, 84%, 100% { opacity: 0; }
-      88% { opacity: 0.30; }
-      91% { opacity: 0.48; }
-      95% { opacity: 0.14; }
+      0%, 74%, 100% { opacity: 0; }
+      80% { opacity: 0.34; }
+      85% { opacity: 0.52; }
+      93% { opacity: 0.16; }
     }
     @keyframes orthancRimFlare2 {
-      0%, 86%, 100% { opacity: 0; }
-      90% { opacity: 0.28; }
-      93% { opacity: 0.44; }
-      97% { opacity: 0.12; }
+      0%, 76%, 100% { opacity: 0; }
+      82% { opacity: 0.30; }
+      87% { opacity: 0.48; }
+      94% { opacity: 0.14; }
     }
     @keyframes flareSparkBurstA {
-      0%, 86%, 100% { transform: translate(0px, 0px) scale(0.4); opacity: 0; }
-      89% { transform: translate(-10px, -28px) scale(1.0); opacity: 0.95; }
-      93% { transform: translate(-22px, -74px) scale(0.65); opacity: 0.58; }
-      97% { transform: translate(-30px, -112px) scale(0.25); opacity: 0; }
+      0%, 76%, 100% { transform: translate(0px, 0px) scale(0.4); opacity: 0; }
+      82% { transform: translate(-10px, -28px) scale(1.0); opacity: 0.95; }
+      89% { transform: translate(-22px, -74px) scale(0.65); opacity: 0.58; }
+      96% { transform: translate(-30px, -112px) scale(0.25); opacity: 0; }
     }
     @keyframes flareSparkBurstB {
-      0%, 86%, 100% { transform: translate(0px, 0px) scale(0.4); opacity: 0; }
-      90% { transform: translate(12px, -32px) scale(0.95); opacity: 0.90; }
-      94% { transform: translate(20px, -78px) scale(0.55); opacity: 0.48; }
-      98% { transform: translate(28px, -118px) scale(0.22); opacity: 0; }
+      0%, 76%, 100% { transform: translate(0px, 0px) scale(0.4); opacity: 0; }
+      83% { transform: translate(12px, -32px) scale(0.95); opacity: 0.90; }
+      90% { transform: translate(20px, -78px) scale(0.55); opacity: 0.48; }
+      97% { transform: translate(28px, -118px) scale(0.22); opacity: 0; }
     }
     @keyframes flareSparkBurstC {
-      0%, 87%, 100% { transform: translate(0px, 0px) scale(0.4); opacity: 0; }
-      90.5% { transform: translate(-4px, -38px) scale(1.05); opacity: 0.96; }
-      94.5% { transform: translate(8px, -88px) scale(0.58); opacity: 0.52; }
-      98% { transform: translate(14px, -126px) scale(0.20); opacity: 0; }
+      0%, 77%, 100% { transform: translate(0px, 0px) scale(0.4); opacity: 0; }
+      83.5% { transform: translate(-4px, -38px) scale(1.05); opacity: 0.96; }
+      90.5% { transform: translate(8px, -88px) scale(0.58); opacity: 0.52; }
+      97% { transform: translate(14px, -126px) scale(0.20); opacity: 0; }
     }
     @keyframes heatShimmer {
-      0%, 100% { transform: translateY(4px) scaleY(0.88); opacity: 0.08; }
-      38% { transform: translateY(-4px) scaleY(1.12); opacity: 0.28; }
-      72% { transform: translateY(-10px) scaleY(0.96); opacity: 0.14; }
+      0%, 100% { transform: translateY(4px) scaleY(0.88); opacity: 0.14; }
+      38% { transform: translateY(-4px) scaleY(1.12); opacity: 0.50; }
+      72% { transform: translateY(-10px) scaleY(0.96); opacity: 0.24; }
     }
-    .pit-flare-1 { transform-box: fill-box; transform-origin: center; animation: pitFlare1 37s ease-in-out infinite -14s; }
-    .pit-flare-2 { transform-box: fill-box; transform-origin: center; animation: pitFlare2 53s ease-in-out infinite -31s; }
-    .orthanc-flare-1 { animation: orthancRimFlare1 37s ease-in-out infinite -14s; }
-    .orthanc-flare-2 { animation: orthancRimFlare2 53s ease-in-out infinite -31s; }
-    .flare-spark-1a { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstA 37s ease-out infinite -14s; }
-    .flare-spark-1b { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstB 37s ease-out infinite -14s; }
-    .flare-spark-1c { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstC 37s ease-out infinite -14s; }
-    .flare-spark-2a { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstA 53s ease-out infinite -31s; }
-    .flare-spark-2b { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstB 53s ease-out infinite -31s; }
+    .pit-flare-1 { transform-box: fill-box; transform-origin: center; animation: pitFlare1 29s ease-in-out infinite -14s; }
+    .pit-flare-2 { transform-box: fill-box; transform-origin: center; animation: pitFlare2 41s ease-in-out infinite -23s; }
+    .orthanc-flare-1 { animation: orthancRimFlare1 29s ease-in-out infinite -14s; }
+    .orthanc-flare-2 { animation: orthancRimFlare2 41s ease-in-out infinite -23s; }
+    .flare-spark-1a { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstA 29s ease-out infinite -14s; }
+    .flare-spark-1b { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstB 29s ease-out infinite -14s; }
+    .flare-spark-1c { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstC 29s ease-out infinite -14s; }
+    .flare-spark-2a { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstA 41s ease-out infinite -23s; }
+    .flare-spark-2b { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstB 41s ease-out infinite -23s; }
     .shimmer-a { transform-box: fill-box; transform-origin: center; animation: heatShimmer 2.93s ease-in-out infinite -0.7s; }
     .shimmer-b { transform-box: fill-box; transform-origin: center; animation: heatShimmer 3.67s ease-in-out infinite -1.9s; }"""
+        patrol_3_rm = "\n      .torch-patrol-3 { transform: translate(430px, 472px); opacity: 0.78; }"
+        flare_rm = "\n      .pit-flare-1, .pit-flare-2, .orthanc-flare-1, .orthanc-flare-2, .flare-spark-1a, .flare-spark-1b, .flare-spark-1c, .flare-spark-2a, .flare-spark-2b, .shimmer-a, .shimmer-b { opacity: 0; }"
+        lightning_rm = "\n      .storm-flash-1, .storm-flash-2 { opacity: 0; }"
+        ember_b_kf = (
+            """
+    @keyframes emberRiseB {
+      0% { transform: translate(0px, 0px) scale(0.6); opacity: 0; }
+      20% { opacity: 0.88; }
+      46% { transform: translate(16px, -58px) scale(0.50); }
+      78% { transform: translate(-6px, -112px) scale(0.34); opacity: 0.40; }
+      100% { transform: translate(20px, -155px) scale(0.25); opacity: 0; }
+    }"""
             if is_home
             else ""
         )
-        patrol_3_rm = (
-            "\n      .torch-patrol-3 { transform: translate(430px, 472px); opacity: 0.78; }"
+        ember_b_cls = (
+            "\n    .ember-b { transform-box: fill-box; transform-origin: center; animation: emberRiseB 11.3s ease-out infinite; }"
             if is_home
             else ""
         )
-        flare_rm = (
-            "\n      .pit-flare-1, .pit-flare-2, .orthanc-flare-1, .orthanc-flare-2, .flare-spark-1a, .flare-spark-1b, .flare-spark-1c, .flare-spark-2a, .flare-spark-2b, .shimmer-a, .shimmer-b { opacity: 0; }"
-            if is_home
-            else ""
-        )
-        lightning_rm = "\n      .storm-flash-1, .storm-flash-2 { opacity: 0; }" if is_home else ""
+        ember_rm_sel = ".ember-a, .ember-b" if is_home else ".ember-a"
 
         mode_defs = f"""    <filter id="blurGlow" x="-90%" y="-40%" width="280%" height="180%">
       <feGaussianBlur stdDeviation="6.5"/>
@@ -639,7 +624,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     </filter>
 
     <!-- Sky Mask Cutting Out Orthanc's Obsidian Spire so Clouds & Lightning Stay Behind the Tower -->
-    <mask id="behindOrthancMask">
+    <mask id="behindOrthancMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1344" height="360">
       <rect x="0" y="0" width="1344" height="360" fill="#ffffff"/>
       <path d="M 605 360 L 626 160 L 634 48 L 652 98 L 672 44 L 690 98 L 708 48 L 716 160 L 738 360 Z" fill="#000000"/>
     </mask>
@@ -735,14 +720,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       44% {{ transform: translate(-16px, -64px) scale(0.56); }}
       76% {{ transform: translate(6px, -124px) scale(0.38); opacity: 0.48; }}
       100% {{ transform: translate(-22px, -170px) scale(0.25); opacity: 0; }}
-    }}
-    @keyframes emberRiseB {{
-      0% {{ transform: translate(0px, 0px) scale(0.6); opacity: 0; }}
-      20% {{ opacity: 0.88; }}
-      46% {{ transform: translate(16px, -58px) scale(0.50); }}
-      78% {{ transform: translate(-6px, -112px) scale(0.34); opacity: 0.40; }}
-      100% {{ transform: translate(20px, -155px) scale(0.25); opacity: 0; }}
-    }}
+    }}{ember_b_kf}
     @keyframes crebainA {{
       0% {{ transform: translate(-112px, 12px) scale(0.84); opacity: 0; }}
       16% {{ transform: translate(-56px, -4px) scale(0.96); opacity: 0.92; }}
@@ -806,8 +784,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .smoke-bounce {{ transform-box: fill-box; transform-origin: center; animation: smokeBounce 5.3s ease-in-out infinite; }}
     .foundry-smoke-a {{ animation: foundrySmokeA 21.1s ease-out infinite; }}
     .foundry-smoke-b {{ animation: foundrySmokeB 27.1s ease-out infinite; }}
-    .ember-a {{ transform-box: fill-box; transform-origin: center; animation: emberRiseA 10.1s ease-out infinite; }}
-    .ember-b {{ transform-box: fill-box; transform-origin: center; animation: emberRiseB 11.3s ease-out infinite; }}
+    .ember-a {{ transform-box: fill-box; transform-origin: center; animation: emberRiseA 10.1s ease-out infinite; }}{ember_b_cls}
     .crebain-a {{ animation: crebainA 29s ease-in-out infinite; }}
     .crebain-b {{ animation: crebainB 31s ease-in-out infinite; }}
     .wing-beat {{ transform-box: fill-box; transform-origin: center; animation: wingBeat 0.53s ease-in-out infinite; }}
@@ -832,7 +809,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       .crebain-b {{ transform: translate(54px, 4px) scale(0.92); opacity: 0.80; }}
       .torch-patrol-1 {{ transform: translate(612px, 622px); opacity: 0.88; }}
       .torch-patrol-2 {{ transform: translate(792px, 598px); opacity: 0.84; }}{patrol_3_rm}{flare_rm}{lightning_rm}
-      .ember-a, .ember-b {{ opacity: 0; }}
+      {ember_rm_sel} {{ opacity: 0; }}
     }}"""
 
         mode_fx = f"""{lightning_fx}
@@ -862,17 +839,13 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     <!-- 5. Tiny Moving Orc Torch Patrols Around the Ring Road and War-Pits -->
     {build_orc_torches(is_home)}"""
     else:
-        birds_fx = (
-            f"""
-    <!-- 2b. High Gliding Birds Soaring Across the Mountain Sky (Home only) -->
-    <g id="day-birds" opacity="0.72">
+        calm_birds_cls = "" if is_home else ' class="calm-hide"'
+        birds_fx = f"""
+    <!-- 2b. High Gliding Birds Soaring Across the Mountain Sky -->
+    <g id="day-birds" opacity="0.72"{calm_birds_cls}>
       {build_day_birds()}
     </g>"""
-            if is_home
-            else ""
-        )
-        birds_css = (
-            """    @keyframes glideBird1 {
+        birds_css = """    @keyframes glideBird1 {
       0% { transform: translate(-40px, 6px); opacity: 0; }
       10% { opacity: 0.85; }
       52% { transform: translate(680px, -16px); opacity: 0.88; }
@@ -903,17 +876,39 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .glide-bird-2 { animation: glideBird2 53s linear infinite -27s; }
     .glide-bird-3 { animation: glideBird3 61s linear infinite -41s; }
     .day-wing { transform-box: fill-box; transform-origin: center; animation: dayWing 1.27s ease-in-out infinite; }"""
-            if is_home
-            else ""
-        )
-        birds_rm = (
-            """
+        birds_rm = """
       .glide-bird-1 { transform: translate(420px, -8px); opacity: 0.75; }
       .glide-bird-2 { transform: translate(860px, 6px); opacity: 0.70; }
       .glide-bird-3 { transform: translate(580px, 4px); opacity: 0.62; }"""
+        moth_b_kf = (
+            """
+    @keyframes mothB {
+      0%, 100% { transform: translate(0px, 0px) rotate(8deg); }
+      30% { transform: translate(-24px, -12px) rotate(-12deg); }
+      65% { transform: translate(-12px, -20px) rotate(10deg); }
+    }"""
             if is_home
             else ""
         )
+        pollen_b_kf = (
+            """
+    @keyframes pollenDriftB {
+      0% { transform: translate(0px, 0px) scale(0.70); opacity: 0; }
+      20% { opacity: 0.60; }
+      54% { transform: translate(-16px, -18px) scale(1.08); opacity: 0.68; }
+      84% { transform: translate(-6px, -34px) scale(0.82); opacity: 0.30; }
+      100% { transform: translate(-22px, -48px) scale(0.62); opacity: 0; }
+    }"""
+            if is_home
+            else ""
+        )
+        moth_b_cls = "\n    .moth-b { animation: mothB 19.1s ease-in-out infinite; }" if is_home else ""
+        pollen_b_cls = (
+            "\n    .pollen-b { transform-box: fill-box; transform-origin: center; animation: pollenDriftB 22.7s ease-in-out infinite; }"
+            if is_home
+            else ""
+        )
+        pollen_rm_sel = ".pollen-a, .pollen-b" if is_home else ".pollen-a"
 
         mode_defs = f"""    <filter id="stormCloud" x="-25%" y="-35%" width="150%" height="170%" color-interpolation-filters="sRGB">
       <feTurbulence type="fractalNoise" baseFrequency="0.010 0.022" numOctaves="3" seed="23" result="rawNoise"/>
@@ -935,7 +930,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     </filter>
 
     <!-- Sky Mask Cutting Out Orthanc's Obsidian Spire so Clouds Drift Behind the Tower -->
-    <mask id="behindOrthancMask">
+    <mask id="behindOrthancMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1344" height="360">
       <rect x="0" y="0" width="1344" height="360" fill="#ffffff"/>
       <path d="M 605 360 L 626 160 L 634 48 L 652 98 L 672 44 L 690 98 L 708 48 L 716 160 L 738 360 Z" fill="#000000"/>
     </mask>
@@ -958,12 +953,7 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       25% {{ transform: translate(22px, -14px) rotate(12deg); }}
       55% {{ transform: translate(40px, -4px) rotate(-10deg); }}
       80% {{ transform: translate(16px, -18px) rotate(8deg); }}
-    }}
-    @keyframes mothB {{
-      0%, 100% {{ transform: translate(0px, 0px) rotate(8deg); }}
-      30% {{ transform: translate(-24px, -12px) rotate(-12deg); }}
-      65% {{ transform: translate(-12px, -20px) rotate(10deg); }}
-    }}
+    }}{moth_b_kf}
     @keyframes mothFlap {{
       0%, 100% {{ transform: scaleX(1); }}
       50% {{ transform: scaleX(0.3); }}
@@ -974,28 +964,19 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       52% {{ transform: translate(18px, -16px) scale(1.05); opacity: 0.72; }}
       82% {{ transform: translate(8px, -32px) scale(0.85); opacity: 0.34; }}
       100% {{ transform: translate(24px, -46px) scale(0.65); opacity: 0; }}
-    }}
-    @keyframes pollenDriftB {{
-      0% {{ transform: translate(0px, 0px) scale(0.70); opacity: 0; }}
-      20% {{ opacity: 0.60; }}
-      54% {{ transform: translate(-16px, -18px) scale(1.08); opacity: 0.68; }}
-      84% {{ transform: translate(-6px, -34px) scale(0.82); opacity: 0.30; }}
-      100% {{ transform: translate(-22px, -48px) scale(0.62); opacity: 0; }}
-    }}
+    }}{pollen_b_kf}
     .cloud-1 {{ animation: cloudFloat 149s linear infinite -29s; }}
     .cloud-2 {{ animation: cloudFloat 179s linear infinite -97s; }}
-    .moth-a {{ animation: mothA 16.9s ease-in-out infinite; }}
-    .moth-b {{ animation: mothB 19.1s ease-in-out infinite; }}
+    .moth-a {{ animation: mothA 16.9s ease-in-out infinite; }}{moth_b_cls}
     .moth-flap {{ transform-box: fill-box; transform-origin: center; animation: mothFlap 0.33s ease-in-out infinite; }}
-    .pollen-a {{ transform-box: fill-box; transform-origin: center; animation: pollenDriftA 19.7s ease-in-out infinite; }}
-    .pollen-b {{ transform-box: fill-box; transform-origin: center; animation: pollenDriftB 22.7s ease-in-out infinite; }}
+    .pollen-a {{ transform-box: fill-box; transform-origin: center; animation: pollenDriftA 19.7s ease-in-out infinite; }}{pollen_b_cls}
 {birds_css}
 
     @media (prefers-reduced-motion: reduce) {{
       * {{ animation: none !important; }}
       .cloud-1 {{ transform: translateX(180px); opacity: 0.78; }}
       .cloud-2 {{ transform: translateX(780px); opacity: 0.68; }}
-      .pollen-a, .pollen-b {{ opacity: 0.45; }}{birds_rm}
+      {pollen_rm_sel} {{ opacity: 0.45; }}{birds_rm}
     }}"""
 
         mode_fx = f"""

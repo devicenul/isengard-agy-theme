@@ -20,7 +20,7 @@
     </filter>
 
     <!-- Sky Mask Cutting Out Orthanc's Obsidian Spire so Clouds Drift Behind the Tower -->
-    <mask id="behindOrthancMask">
+    <mask id="behindOrthancMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1344" height="360">
       <rect x="0" y="0" width="1344" height="360" fill="#ffffff"/>
       <path d="M 605 360 L 626 160 L 634 48 L 652 98 L 672 44 L 690 98 L 708 48 L 716 160 L 738 360 Z" fill="#000000"/>
     </mask>
@@ -50,11 +50,6 @@
       55% { transform: translate(40px, -4px) rotate(-10deg); }
       80% { transform: translate(16px, -18px) rotate(8deg); }
     }
-    @keyframes mothB {
-      0%, 100% { transform: translate(0px, 0px) rotate(8deg); }
-      30% { transform: translate(-24px, -12px) rotate(-12deg); }
-      65% { transform: translate(-12px, -20px) rotate(10deg); }
-    }
     @keyframes mothFlap {
       0%, 100% { transform: scaleX(1); }
       50% { transform: scaleX(0.3); }
@@ -66,27 +61,51 @@
       82% { transform: translate(8px, -32px) scale(0.85); opacity: 0.34; }
       100% { transform: translate(24px, -46px) scale(0.65); opacity: 0; }
     }
-    @keyframes pollenDriftB {
-      0% { transform: translate(0px, 0px) scale(0.70); opacity: 0; }
-      20% { opacity: 0.60; }
-      54% { transform: translate(-16px, -18px) scale(1.08); opacity: 0.68; }
-      84% { transform: translate(-6px, -34px) scale(0.82); opacity: 0.30; }
-      100% { transform: translate(-22px, -48px) scale(0.62); opacity: 0; }
-    }
     .cloud-1 { animation: cloudFloat 149s linear infinite -29s; }
     .cloud-2 { animation: cloudFloat 179s linear infinite -97s; }
     .moth-a { animation: mothA 16.9s ease-in-out infinite; }
-    .moth-b { animation: mothB 19.1s ease-in-out infinite; }
     .moth-flap { transform-box: fill-box; transform-origin: center; animation: mothFlap 0.33s ease-in-out infinite; }
     .pollen-a { transform-box: fill-box; transform-origin: center; animation: pollenDriftA 19.7s ease-in-out infinite; }
-    .pollen-b { transform-box: fill-box; transform-origin: center; animation: pollenDriftB 22.7s ease-in-out infinite; }
-
+    @keyframes glideBird1 {
+      0% { transform: translate(-40px, 6px); opacity: 0; }
+      10% { opacity: 0.85; }
+      52% { transform: translate(680px, -16px); opacity: 0.88; }
+      90% { opacity: 0.80; }
+      100% { transform: translate(1390px, -4px); opacity: 0; }
+    }
+    @keyframes glideBird2 {
+      0% { transform: translate(1390px, -8px); opacity: 0; }
+      12% { opacity: 0.78; }
+      54% { transform: translate(640px, 12px); opacity: 0.82; }
+      88% { opacity: 0.72; }
+      100% { transform: translate(-40px, -2px); opacity: 0; }
+    }
+    @keyframes glideBird3 {
+      0% { transform: translate(-40px, -4px); opacity: 0; }
+      12% { opacity: 0.68; }
+      50% { transform: translate(710px, 10px); opacity: 0.72; }
+      88% { opacity: 0.64; }
+      100% { transform: translate(1390px, -10px); opacity: 0; }
+    }
+    @keyframes dayWing {
+      0%, 100% { transform: scaleY(1); }
+      22% { transform: scaleY(0.38); }
+      44% { transform: scaleY(0.95); }
+      65%, 90% { transform: scaleY(0.88); }
+    }
+    .glide-bird-1 { animation: glideBird1 43s linear infinite -9s; }
+    .glide-bird-2 { animation: glideBird2 53s linear infinite -27s; }
+    .glide-bird-3 { animation: glideBird3 61s linear infinite -41s; }
+    .day-wing { transform-box: fill-box; transform-origin: center; animation: dayWing 1.27s ease-in-out infinite; }
 
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
       .cloud-1 { transform: translateX(180px); opacity: 0.78; }
       .cloud-2 { transform: translateX(780px); opacity: 0.68; }
-      .pollen-a, .pollen-b { opacity: 0.45; }
+      .pollen-a { opacity: 0.45; }
+      .glide-bird-1 { transform: translate(420px, -8px); opacity: 0.75; }
+      .glide-bird-2 { transform: translate(860px, 6px); opacity: 0.70; }
+      .glide-bird-3 { transform: translate(580px, 4px); opacity: 0.62; }
     }
   </style>
 
@@ -109,6 +128,12 @@
           <ellipse cx="150" cy="148" rx="135" ry="28" fill="url(#dayCloudGrad)" opacity="0.86"/>
         </g>
       </g>
+    </g>
+    <!-- 2b. High Gliding Birds Soaring Across the Mountain Sky -->
+    <g id="day-birds" opacity="0.72" class="calm-hide">
+      <g transform="translate(0,118) scale(0.92)"><g class="glide-bird-1" style="animation-duration:43.0s;animation-delay:-9.0s"><path d="M -6 1.2 Q -3 -2.2 0 0 Q 3 -2.2 6 1.2" fill="none" stroke="#36414a" stroke-width="1.25" stroke-linecap="round" class="day-wing" style="animation-duration:1.13s;animation-delay:-0.25s"/></g></g>
+      <g transform="translate(0,146) scale(0.78)"><g class="glide-bird-2" style="animation-duration:53.0s;animation-delay:-27.0s"><path d="M -6 1.2 Q -3 -2.2 0 0 Q 3 -2.2 6 1.2" fill="none" stroke="#36414a" stroke-width="1.25" stroke-linecap="round" class="day-wing" style="animation-duration:1.27s;animation-delay:-0.61s"/></g></g>
+      <g transform="translate(0,92) scale(0.68)"><g class="glide-bird-3" style="animation-duration:61.0s;animation-delay:-41.0s"><path d="M -6 1.2 Q -3 -2.2 0 0 Q 3 -2.2 6 1.2" fill="none" stroke="#36414a" stroke-width="1.25" stroke-linecap="round" class="day-wing" style="animation-duration:1.39s;animation-delay:-0.94s"/></g></g>
     </g>
 
     <!-- 3. Sunlit Orchard Pollen Motes -->

@@ -20,7 +20,7 @@
     </filter>
 
     <!-- Sky Mask Cutting Out Orthanc's Obsidian Spire so Clouds Drift Behind the Tower -->
-    <mask id="behindOrthancMask">
+    <mask id="behindOrthancMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1344" height="360">
       <rect x="0" y="0" width="1344" height="360" fill="#ffffff"/>
       <path d="M 605 360 L 626 160 L 634 48 L 652 98 L 672 44 L 690 98 L 708 48 L 716 160 L 738 360 Z" fill="#000000"/>
     </mask>
@@ -144,7 +144,7 @@
         </g>
       </g>
     </g>
-    <!-- 2b. High Gliding Birds Soaring Across the Mountain Sky (Home only) -->
+    <!-- 2b. High Gliding Birds Soaring Across the Mountain Sky -->
     <g id="day-birds" opacity="0.72">
       <g transform="translate(0,118) scale(0.92)"><g class="glide-bird-1" style="animation-duration:43.0s;animation-delay:-9.0s"><path d="M -6 1.2 Q -3 -2.2 0 0 Q 3 -2.2 6 1.2" fill="none" stroke="#36414a" stroke-width="1.25" stroke-linecap="round" class="day-wing" style="animation-duration:1.13s;animation-delay:-0.25s"/></g></g>
       <g transform="translate(0,146) scale(0.78)"><g class="glide-bird-2" style="animation-duration:53.0s;animation-delay:-27.0s"><path d="M -6 1.2 Q -3 -2.2 0 0 Q 3 -2.2 6 1.2" fill="none" stroke="#36414a" stroke-width="1.25" stroke-linecap="round" class="day-wing" style="animation-duration:1.27s;animation-delay:-0.61s"/></g></g>
