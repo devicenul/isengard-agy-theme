@@ -33,19 +33,19 @@ THEME_LIGHT = {
         "primary": "#2a5c3d",
         "primaryForeground": "#f7f9f7",
         "codeForeground": "#6b4914",
-        "sidebar": "#e3e3dc",
-        "card": "#e7e7e0",
+        "sidebar": "#d5d5cc",
+        "card": "#f8f8f5",
         "homeGlow": "#4c7a5c24",
-        "border": "#2e353b24",
-        "cardBorder": "#2e353b2e",
+        "border": "#2e353b3d",
+        "cardBorder": "#2e353b4d",
         "link": "#1b5678",
         "success": "#24613c",
         "warning": "#875008",
         "error": "#a62e26",
-        "sidebarStrong": "#d8d8d0",
-        "cardStrong": "#deded6",
-        "borderStrong": "#22282e4a",
-        "cardBorderStrong": "#22282e59",
+        "sidebarStrong": "#c8c8be",
+        "cardStrong": "#efefea",
+        "borderStrong": "#22282e61",
+        "cardBorderStrong": "#22282e73",
     },
     "syntax": {
         "comment": "#5b6369",
@@ -134,7 +134,7 @@ THEME_DARK = {
         "chat": {
             "src": "assets/isengard-dark-chat.svg",
             "rendering": "auto",
-            "opacity": 0.64,
+            "opacity": 0.74,
         },
     },
 }
@@ -192,10 +192,10 @@ def build_war_pits(is_home: bool) -> str:
     """Asynchronously glowing 3-layer molten forge pits + under-lit smoke bounce + flares + heat shimmer + sparks (Dark mode)."""
     pits = [
         # (cx, cy, rx, ry, dur, delay, cls, throat_dur, throat_delay, bounce_dur, bounce_delay, smoke_durs)
-        (405, 648, 138, 62, 5.3, -0.6, "pit-a", 1.73, -0.41, 4.7, -1.3, (17.3, 23.9)),
-        (445, 502, 98, 40, 6.7, -3.4, "pit-b", 1.97, -1.13, 6.1, -2.9, (19.7, 27.1)),
-        (935, 648, 142, 64, 5.9, -2.1, "pit-c", 2.11, -0.77, 5.3, -3.7, (21.1, 29.3)),
-        (855, 505, 94, 38, 7.3, -4.9, "pit-a", 2.39, -1.61, 6.7, -4.3, (18.7, 31.1)),
+        (405, 646, 132, 58, 5.3, -0.6, "pit-a", 3.7, -0.41, 4.7, -1.3, (17.3, 23.9)),
+        (445, 502, 94, 38, 6.7, -3.4, "pit-b", 4.3, -1.53, 6.1, -2.9, (19.7, 27.1)),
+        (935, 646, 134, 60, 5.9, -2.1, "pit-c", 4.9, -2.17, 5.3, -3.7, (21.1, 29.3)),
+        (855, 505, 90, 36, 7.3, -4.9, "pit-a", 5.3, -3.11, 6.7, -4.3, (18.7, 31.1)),
     ]
     glows = []
     throats = []
@@ -205,14 +205,14 @@ def build_war_pits(is_home: bool) -> str:
         # Layer (b): wider molten-orange rim wash (#ff6a18, medium 5.3s-7.3s pulse)
         glows.append(
             f'<g class="{cls}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
-            f'<ellipse cx="{cx}" cy="{cy}" rx="{rx * 1.14:.1f}" ry="{ry * 1.12:.1f}" fill="url(#forgeRimWash)"/>'
+            f'<ellipse cx="{cx}" cy="{cy}" rx="{rx * 1.10:.1f}" ry="{ry * 1.08:.1f}" fill="url(#forgeRimWash)"/>'
             f'<ellipse cx="{cx}" cy="{cy}" rx="{rx}" ry="{ry}" fill="url(#forgeGlow)"/>'
             f"</g>"
         )
-        # Layer (a): hot white-amber inner throat core (#fff0b8, fast coprime 1.73s-2.39s bellows surge)
+        # Layer (a): hot white-amber inner throat core (#fff0b8, calm 3.7s-5.3s pulse, gradient-softened without blur filter)
         throats.append(
-            f'<ellipse cx="{cx}" cy="{cy + 6}" rx="{rx * 0.40:.1f}" ry="{ry * 0.34:.1f}" fill="url(#forgeThroat)" '
-            f'filter="url(#blurGlow)" class="pit-throat" style="animation-duration:{tdur:.2f}s;animation-delay:{tdel:.2f}s"/>'
+            f'<ellipse cx="{cx}" cy="{cy + 4}" rx="{rx * 0.50:.1f}" ry="{ry * 0.42:.1f}" fill="url(#forgeThroat)" '
+            f'class="pit-throat" style="animation-duration:{tdur:.1f}s;animation-delay:{tdel:.2f}s"/>'
         )
         # Layer (c): upward under-lit smoke bounce illuminating the underside of rising plumes
         bounces.append(
@@ -224,61 +224,81 @@ def build_war_pits(is_home: bool) -> str:
             sdur = sdurs[p]
             sdel = -(idx * 4.7 + p * 9.3 + 1.4)
             scls = "foundry-smoke-a" if (idx + p) % 2 == 0 else "foundry-smoke-b"
+            prx = rx * 0.58
+            pry = ry * 0.78
             smokes.append(
-                f'<g transform="translate({cx},{cy - 12})">'
-                f'<ellipse cx="0" cy="0" rx="{rx * 0.56:.1f}" ry="{ry * 0.72:.1f}" fill="url(#smokeGrad)" '
-                f'class="{scls}" style="animation-duration:{sdur:.1f}s;animation-delay:{sdel:.1f}s"/>'
-                f"</g>"
+                f'<g transform="translate({cx},{cy - 18})">'
+                f'<g class="{scls}" style="animation-duration:{sdur:.1f}s;animation-delay:{sdel:.1f}s">'
+                f'<g filter="url(#smokeNoise)">'
+                f'<ellipse cx="0" cy="0" rx="{prx:.1f}" ry="{pry:.1f}" fill="url(#smokeGrad)"/>'
+                f'<ellipse cx="{prx * 0.34:.1f}" cy="{-pry * 0.24:.1f}" rx="{prx * 0.72:.1f}" ry="{pry * 0.70:.1f}" fill="url(#smokeGrad)" opacity="0.82"/>'
+                f"</g></g></g>"
             )
     embers = [
-        (385, 635, 1.5, 9.7, -1.2, "ember-a"), (425, 650, 1.2, 11.3, -4.6, "ember-b"),
-        (448, 498, 1.1, 10.7, -2.9, "ember-a"), (915, 638, 1.5, 10.1, -3.4, "ember-b"),
-        (955, 652, 1.3, 12.7, -6.2, "ember-a"), (858, 502, 1.1, 10.9, -1.7, "ember-b"),
+        (382, 635, 1.4, 9.7, -1.2, "ember-a"),
+        (410, 646, 1.2, 11.3, -4.6, "ember-b"),
+        (434, 638, 1.3, 13.1, -8.3, "ember-a"),
+        (448, 498, 1.1, 10.7, -2.9, "ember-a"),
+        (912, 638, 1.4, 10.1, -3.4, "ember-b"),
+        (940, 648, 1.3, 12.7, -6.2, "ember-a"),
+        (964, 636, 1.2, 13.7, -9.8, "ember-b"),
+        (858, 502, 1.1, 10.9, -1.7, "ember-b"),
     ]
     selected_embers = embers if is_home else embers[::2]
     sparks = [
-        f'<circle cx="{x}" cy="{y}" r="{r}" fill="#ff9638" class="{cls}" '
-        f'style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s"/>'
+        f'<g transform="translate({x},{y})">'
+        f'<g class="{cls}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
+        f'<circle cx="0" cy="0" r="{r * 2.4:.1f}" fill="#ff9638" opacity="0.30"/>'
+        f'<circle cx="0" cy="0" r="{r:.1f}" fill="#ffc46b"/>'
+        f"</g></g>"
         for x, y, r, dur, delay, cls in selected_embers
     ]
 
-    # Rare bellows / slag-pour flares (29s & 41s), Orthanc obsidian rim-reflection, flare spark bursts & heat-shimmer haze
+    # Rare bellows / slag-pour flares (47s & 67s), Orthanc lower-flank rim-reflection, flare spark bursts & heat-shimmer
     calm_cls = "" if is_home else ' class="calm-hide"'
-    flare_xml = f"""
-    <g id="forge-flares" style="mix-blend-mode:screen"{calm_cls}>
-      <!-- Rare 29s slag-pour flare on front-left pit + warm orange rim-reflection on Orthanc lower-left face -->
-      <ellipse cx="405" cy="642" rx="164" ry="78" fill="url(#forgeThroat)" class="pit-flare-1"/>
-      <path d="M 612 478 L 626 335 L 642 342 L 632 482 Z" fill="url(#orthancRimFlareL)" filter="url(#blurGlow)" class="orthanc-flare-1"/>
-      <!-- Rare 41s bellows surge on front-right pit + warm orange rim-reflection on Orthanc lower-right face -->
-      <ellipse cx="935" cy="642" rx="170" ry="80" fill="url(#forgeThroat)" class="pit-flare-2"/>
-      <path d="M 730 478 L 716 335 L 700 342 L 710 482 Z" fill="url(#orthancRimFlareR)" filter="url(#blurGlow)" class="orthanc-flare-2"/>
-      <!-- Quick burst of extra sparks synced to the 29s & 41s flares (unfiltered so translated sparks never clip) -->
-      <g>
-        <circle cx="394" cy="634" r="1.7" fill="#ffe29a" class="flare-spark-1a"/>
-        <circle cx="416" cy="638" r="1.4" fill="#ffb85c" class="flare-spark-1b"/>
-        <circle cx="406" cy="628" r="1.2" fill="#fff0b8" class="flare-spark-1c"/>
-        <circle cx="924" cy="634" r="1.7" fill="#ffe29a" class="flare-spark-2a"/>
-        <circle cx="948" cy="636" r="1.3" fill="#ffb85c" class="flare-spark-2b"/>
+    pit_flares_xml = f"""
+        <g id="forge-pit-flares"{calm_cls}>
+          <!-- Rare 47s slag-pour flare on front-left pit + 67s bellows surge on front-right pit (clipped to pit openings) -->
+          <ellipse cx="405" cy="632" rx="120" ry="50" fill="url(#forgeThroat)" class="pit-flare-1"/>
+          <ellipse cx="935" cy="632" rx="124" ry="52" fill="url(#forgeThroat)" class="pit-flare-2"/>
+        </g>"""
+    outer_flares_xml = f"""
+      <g id="forge-flares"{calm_cls}>
+        <!-- Warm orange rim-reflection on Orthanc lower flanks synced to the 47s & 67s surges -->
+        <path d="M 606 545 L 618 420 L 636 424 L 628 548 Z" fill="url(#orthancRimFlareL)" class="orthanc-flare-1"/>
+        <path d="M 742 545 L 728 420 L 710 424 L 718 548 Z" fill="url(#orthancRimFlareR)" class="orthanc-flare-2"/>
+        <!-- Quick burst of extra sparks synced to the 47s & 67s flares -->
+        <g>
+          <circle cx="394" cy="634" r="1.7" fill="#ffe29a" class="flare-spark-1a"/>
+          <circle cx="416" cy="638" r="1.4" fill="#ffb85c" class="flare-spark-1b"/>
+          <circle cx="406" cy="628" r="1.2" fill="#fff0b8" class="flare-spark-1c"/>
+          <circle cx="924" cy="634" r="1.7" fill="#ffe29a" class="flare-spark-2a"/>
+          <circle cx="948" cy="636" r="1.3" fill="#ffb85c" class="flare-spark-2b"/>
+        </g>
       </g>
-    </g>
-    <g id="heat-shimmer" style="mix-blend-mode:screen"{calm_cls}>
-      <!-- Subtle vertical opacity ripple right above the brightest front pit rims -->
-      <ellipse cx="405" cy="596" rx="82" ry="14" fill="url(#heatShimmerGrad)" class="shimmer-a"/>
-      <ellipse cx="405" cy="580" rx="68" ry="12" fill="url(#heatShimmerGrad)" class="shimmer-b"/>
-      <ellipse cx="935" cy="596" rx="84" ry="14" fill="url(#heatShimmerGrad)" class="shimmer-b"/>
-      <ellipse cx="935" cy="580" rx="70" ry="12" fill="url(#heatShimmerGrad)" class="shimmer-a"/>
-    </g>"""
+      <g id="heat-shimmer"{calm_cls}>
+        <!-- Calm vertical heat haze above the brightest front pit rims -->
+        <ellipse cx="405" cy="596" rx="82" ry="14" fill="url(#heatShimmerGrad)" class="shimmer-a"/>
+        <ellipse cx="405" cy="580" rx="68" ry="12" fill="url(#heatShimmerGrad)" class="shimmer-b"/>
+        <ellipse cx="935" cy="596" rx="84" ry="14" fill="url(#heatShimmerGrad)" class="shimmer-b"/>
+        <ellipse cx="935" cy="580" rx="70" ry="12" fill="url(#heatShimmerGrad)" class="shimmer-a"/>
+      </g>"""
 
-    smoke_op = "0.62" if is_home else "0.42"
+    smoke_op = "0.82" if is_home else "0.50"
     bounce_op = "0.64" if is_home else "0.34"
-    throat_op = "0.88" if is_home else "0.46"
+    throat_op = "0.86" if is_home else "0.40"
     return (
         f'<g id="forge-smoke" opacity="{smoke_op}">' + "\n      ".join(smokes) + "</g>\n"
-        f'    <g id="forge-smoke-bounce" opacity="{bounce_op}" style="mix-blend-mode:screen">' + "\n      ".join(bounces) + "</g>\n"
-        '    <g id="forge-glows" style="mix-blend-mode:screen">' + "\n      ".join(glows) + "</g>\n"
-        f'    <g id="forge-throats" opacity="{throat_op}" style="mix-blend-mode:screen">' + "\n      ".join(throats) + "</g>\n"
-        '    <g id="forge-sparks" style="mix-blend-mode:screen">' + "\n      ".join(sparks) + "</g>"
-        + flare_xml
+        '    <g id="forge-light" style="mix-blend-mode:screen">\n'
+        f'      <g id="forge-smoke-bounce" opacity="{bounce_op}">' + "\n        ".join(bounces) + "</g>\n"
+        '      <g id="forge-pits-clipped" mask="url(#warPitsMask)">\n'
+        '        <g id="forge-glows">' + "\n          ".join(glows) + "</g>\n"
+        f'        <g id="forge-throats" opacity="{throat_op}">' + "\n          ".join(throats) + "</g>"
+        + pit_flares_xml
+        + "\n      </g>\n"
+        '      <g id="forge-sparks">' + "\n        ".join(sparks) + "</g>"
+        + outer_flares_xml
+        + "\n    </g>"
     )
 
 
@@ -338,25 +358,32 @@ def build_orc_torches(is_home: bool) -> str:
     p2_pool = '<ellipse cx="0" cy="5.0" rx="15" ry="5.2" fill="url(#torchGroundPool)" class="torch-flicker-2" style="animation-duration:2.41s;animation-delay:-0.88s"/>'
     p2_torches = _torch(0, 0, 9.2, 1.65, "#ffd482", "torch-flicker-2", 2.41, -0.88, 0.68, -0.29)
 
-    # Patrol 3: Rare larger Uruk-hai column (3 torches, 9 Uruk-hai) marching along upper ring road
+    # Patrol 3: Larger 12-Uruk-hai warband column (6 staggered torches + backlit ground pools) marching along the clear right outer ring road
     p3_orcs = _orc_dots(
-        [(0, 1.2), (-4.5, 2.8), (-9.0, 1.0), (-13.5, 2.6), (-18.0, 1.2), (-22.5, 2.8), (-27.0, 1.0), (-31.5, 2.6), (-36.0, 1.4)],
-        sc=0.82,
+        [(0, 1.4), (-7, 3.2), (-14, 1.4), (-21, 3.2), (-28, 1.6), (-35, 3.4),
+         (-42, 1.6), (-49, 3.4), (-56, 1.8), (-63, 3.6), (-70, 1.8), (-77, 3.6)],
+        sc=0.88,
     )
-    p3_pool = '<ellipse cx="0" cy="4.2" rx="15" ry="4.8" fill="url(#torchGroundPool)" class="torch-flicker" style="animation-duration:2.29s;animation-delay:-0.55s"/>'
+    p3_pool = (
+        '<ellipse cx="-14" cy="4.4" rx="24" ry="6.0" fill="url(#torchGroundPool)" class="torch-flicker" style="animation-duration:2.29s;animation-delay:-0.55s"/>'
+        '<ellipse cx="-52" cy="5.0" rx="26" ry="6.2" fill="url(#torchGroundPool)" class="torch-flicker-2" style="animation-duration:2.63s;animation-delay:-1.31s"/>'
+    )
     p3_torches = (
-        _torch(0, 0, 7.8, 1.3, "#ffc870", "torch-flicker", 2.29, -0.55, 0.74, -0.19)
-        + _torch(-16, 1.2, 6.8, 1.15, "#ffad52", "torch-flicker-2", 2.83, -1.75, 0.82, -0.51)
-        + _torch(-32, 1.5, 6.2, 1.05, "#ffa046", "torch-flicker", 2.11, -0.97, 0.77, -0.34)
+        _torch(0, 0, 9.0, 1.55, "#ffd482", "torch-flicker", 2.29, -0.55, 0.74, -0.19)
+        + _torch(-14, 2.2, 8.2, 1.40, "#ffc268", "torch-flicker-2", 2.83, -1.75, 0.82, -0.51)
+        + _torch(-28, 0.4, 8.4, 1.45, "#ffc870", "torch-flicker", 2.11, -0.97, 0.77, -0.34)
+        + _torch(-42, 2.6, 7.8, 1.35, "#ffb65c", "torch-flicker-2", 2.57, -0.41, 0.79, -0.22)
+        + _torch(-56, 0.8, 7.6, 1.30, "#ffbe64", "torch-flicker", 2.41, -1.48, 0.75, -0.46)
+        + _torch(-70, 2.8, 7.2, 1.20, "#ffaa50", "torch-flicker-2", 2.71, -0.83, 0.81, -0.62)
     )
     p3_calm_suffix = "" if is_home else " calm-hide"
     patrol_3 = f"""
-      <!-- Patrol 3: Rare larger Uruk-hai column (3 torches) marching behind the back-left pit -->
+      <!-- Patrol 3: Larger 12-Uruk-hai warband column (6 torches) marching down the clear right outer ring road -->
       <g class="torch-patrol-3{p3_calm_suffix}">
-        {p3_orcs}
-        <g style="mix-blend-mode:screen">
-          {p3_pool}
-          {p3_torches}
+        <g transform="rotate(24)">
+          <g style="mix-blend-mode:screen">{p3_pool}</g>
+          {p3_orcs}
+          <g style="mix-blend-mode:screen">{p3_torches}</g>
         </g>
       </g>"""
 
@@ -406,38 +433,110 @@ def build_moths(is_home: bool) -> str:
 def build_orchard_pollen(is_home: bool) -> str:
     """Sunlit golden pollen motes drifting lazily through the pre-war Isengard orchards (Light mode)."""
     motes = [
-        (240, 540, 1.3, 17.3, -2.4, "pollen-a"),
-        (315, 595, 1.0, 21.1, -9.1, "pollen-b"),
-        (430, 520, 1.2, 19.7, -5.6, "pollen-a"),
-        (560, 635, 0.95, 23.3, -14.2, "pollen-b"),
-        (785, 535, 1.1, 18.7, -3.8, "pollen-a"),
-        (890, 605, 1.3, 22.7, -11.5, "pollen-b"),
-        (1015, 555, 1.0, 20.3, -7.9, "pollen-a"),
-        (1110, 615, 1.15, 24.1, -16.4, "pollen-b"),
+        (240, 540, 1.5, 17.3, -2.4, "pollen-a"),
+        (315, 595, 1.3, 21.1, -9.1, "pollen-b"),
+        (430, 520, 1.4, 19.7, -5.6, "pollen-a"),
+        (560, 635, 1.25, 23.3, -14.2, "pollen-b"),
+        (785, 535, 1.4, 18.7, -3.8, "pollen-a"),
+        (890, 605, 1.5, 22.7, -11.5, "pollen-b"),
+        (1015, 555, 1.3, 20.3, -7.9, "pollen-a"),
+        (1110, 615, 1.4, 24.1, -16.4, "pollen-b"),
     ]
     selected = motes if is_home else motes[::2]
     return "\n      ".join(
-        f'<circle cx="{x}" cy="{y}" r="{r}" fill="#fff6d6" class="{cls}" '
-        f'style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s"/>'
+        f'<g transform="translate({x},{y})">'
+        f'<g class="{cls}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
+        f'<circle cx="0" cy="0" r="{r * 2.5:.1f}" fill="#fff6d6" opacity="0.26"/>'
+        f'<circle cx="0" cy="0" r="{r:.2f}" fill="#fff8de"/>'
+        f"</g></g>"
         for x, y, r, dur, delay, cls in selected
     )
 
 
 def build_day_birds() -> str:
-    """High gliding birds soaring peacefully across the mountain sky (Light Home)."""
-    birds = [
-        (0, 118, 0.92, 43.0, -9.0, "glide-bird-1", 1.13, -0.25),
-        (0, 146, 0.78, 53.0, -27.0, "glide-bird-2", 1.27, -0.61),
-        (0, 92, 0.68, 61.0, -41.0, "glide-bird-3", 1.39, -0.94),
+    """Graceful swept-wing mountain hawks/eagles + a distant high flock soaring behind Orthanc (Light mode)."""
+    # Swept-wing soaring bird silhouette (tapered body + curved tapered wings, no stick-figure 'M')
+    hawk_path = (
+        "M -9.5 1.4 C -6.2 -1.8 -3.0 -2.1 -0.6 -0.4 "
+        "L 0 -1.2 L 0.6 -0.4 C 3.0 -2.1 6.2 -1.8 9.5 1.4 "
+        "C 6.0 -0.2 3.2 -0.3 0.9 1.0 L 0 2.0 L -0.9 1.0 "
+        "C -3.2 -0.3 -6.0 -0.2 -9.5 1.4 Z"
+    )
+    # 3 high soaring hawks/eagles (long calm glides, rare gentle wingbeats)
+    soarers = [
+        (0, 114, 1.02, 47.0, -11.0, "glide-bird-1", 7.3, -1.4, "#3b4652"),
+        (0, 150, 0.84, 59.0, -31.0, "glide-bird-2", 8.7, -3.9, "#485461"),
+        (0, 88, 0.72, 67.0, -45.0, "glide-bird-3", 9.3, -5.2, "#546170"),
     ]
-    return "\n      ".join(
+    out = [
         f'<g transform="translate({x},{y}) scale({sc:.2f})">'
         f'<g class="{cls}" style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s">'
-        f'<path d="M -6 1.2 Q -3 -2.2 0 0 Q 3 -2.2 6 1.2" fill="none" stroke="#36414a" stroke-width="1.25" stroke-linecap="round" '
-        f'class="day-wing" style="animation-duration:{wdur:.2f}s;animation-delay:{wdel:.2f}s"/>'
+        f'<path d="{hawk_path}" fill="{col}" class="day-wing" '
+        f'style="animation-duration:{wdur:.2f}s;animation-delay:{wdel:.2f}s"/>'
         f"</g></g>"
-        for x, y, sc, dur, delay, cls, wdur, wdel in birds
+        for x, y, sc, dur, delay, cls, wdur, wdel, col in soarers
+    ]
+    # Distant high flock of 4 tiny birds wheeling together across the upper mountain gap
+    flock_offsets = [(0, 0, 0.46, 6.1, -0.4), (-16, 6, 0.42, 6.9, -2.1), (-28, -4, 0.38, 7.3, -3.7), (-42, 4, 0.40, 6.5, -1.6)]
+    flock_xml = "\n        ".join(
+        f'<g transform="translate({dx},{dy}) scale({sc:.2f})">'
+        f'<path d="{hawk_path}" fill="#53606e" class="day-wing" '
+        f'style="animation-duration:{wdur:.2f}s;animation-delay:{wdel:.2f}s"/>'
+        f"</g>"
+        for dx, dy, sc, wdur, wdel in flock_offsets
     )
+    out.append(
+        f'<g transform="translate(0,174)">'
+        f'<g class="glide-flock" style="animation-duration:73.0s;animation-delay:-18.0s">\n        {flock_xml}\n      </g></g>'
+    )
+    return "\n      ".join(out)
+
+
+def build_day_orchard_petals(is_home: bool) -> str:
+    """Delicate pale blossom petals drifting from the flowering pre-war Isengard fruit trees."""
+    op = "0.86" if is_home else "0.52"
+    # (x, y, rx, ry, col, dur, delay, cls)
+    petals = [
+        (195, 535, 2.6, 1.3, "#fff6eb", 14.3, -1.8, "petal-a"),
+        (330, 585, 2.2, 1.1, "#f7e6df", 17.1, -6.4, "petal-b"),
+        (445, 515, 2.4, 1.2, "#fffaf0", 15.7, -11.2, "petal-a"),
+        (540, 608, 2.1, 1.0, "#f5e2da", 18.9, -4.3, "petal-b"),
+        (780, 528, 2.5, 1.2, "#fff6eb", 16.3, -8.7, "petal-a"),
+        (885, 576, 2.3, 1.1, "#f8e8e0", 19.7, -13.1, "petal-b"),
+        (1005, 540, 2.4, 1.2, "#fffaf0", 15.1, -3.2, "petal-a"),
+        (1125, 592, 2.2, 1.1, "#f6e5dc", 17.9, -9.8, "petal-b"),
+        (268, 636, 2.3, 1.1, "#fff6eb", 16.7, -12.4, "petal-a"),
+        (955, 628, 2.4, 1.2, "#fff8ed", 18.3, -5.9, "petal-b"),
+    ]
+    if not is_home:
+        petals = petals[:6]
+    inner = "\n      ".join(
+        f'<g transform="translate({x},{y})">'
+        f'<ellipse cx="0" cy="0" rx="{rx}" ry="{ry}" fill="{col}" class="{cls}" '
+        f'style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s"/>'
+        f"</g>"
+        for x, y, rx, ry, col, dur, delay, cls in petals
+    )
+    return f'<g id="orchard-petals" opacity="{op}">\n      {inner}\n    </g>'
+
+
+def build_day_garden_breeze(is_home: bool) -> str:
+    """Soft sunlit breeze waves rippling across the pre-war Isengard lawns and orchard canopies."""
+    op = "0.86" if is_home else "0.48"
+    waves = [
+        (260, 595, 190, 24, -5, 16.7, -2.3, "breeze-a"),
+        (520, 645, 210, 26, -2, 19.9, -8.8, "breeze-b"),
+        (860, 610, 195, 24, 3, 17.9, -5.4, "breeze-a"),
+        (1090, 648, 185, 22, 5, 21.3, -12.6, "breeze-b"),
+    ]
+    inner = "\n      ".join(
+        f'<g transform="translate({cx},{cy}) rotate({rot})">'
+        f'<ellipse cx="0" cy="0" rx="{rx}" ry="{ry}" fill="url(#gardenBreezeGrad)" class="{cls}" '
+        f'style="animation-duration:{dur:.1f}s;animation-delay:{delay:.1f}s"/>'
+        f"</g>"
+        for cx, cy, rx, ry, rot, dur, delay, cls in waves
+    )
+    return f'<g id="garden-breeze" opacity="{op}" style="mix-blend-mode:soft-light">\n      {inner}\n    </g>'
 
 
 def render_svg(b64_img: str, variant: str, surface: str) -> str:
@@ -451,8 +550,9 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     surface_grad = (
         f"""    <linearGradient id="homeBottomFade" x1="0%" y1="0%" x2="0%" y2="100%">
       <stop offset="0%" stop-color="{base_bg}" stop-opacity="0"/>
-      <stop offset="48%" stop-color="{base_bg}" stop-opacity="0.72"/>
-      <stop offset="84%" stop-color="{base_bg}" stop-opacity="0.98"/>
+      <stop offset="45%" stop-color="{base_bg}" stop-opacity="0.72"/>
+      <stop offset="70%" stop-color="{base_bg}" stop-opacity="0.98"/>
+      <stop offset="75%" stop-color="{base_bg}" stop-opacity="1"/>
       <stop offset="100%" stop-color="{base_bg}" stop-opacity="1"/>
     </linearGradient>"""
         if is_home
@@ -502,41 +602,43 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       87.5% { opacity: 0.30; }
       92% { opacity: 0; }
     }
-    .storm-flash-1 { animation: stormFlash1 31s ease-out infinite -19s; }
-    .storm-flash-2 { animation: stormFlash2 41s ease-out infinite -27s; }"""
+    .storm-flash-1 { animation: stormFlash1 53s ease-out infinite -11.93s; }
+    .storm-flash-2 { animation: stormFlash2 79s ease-out infinite -9.12s; }"""
         patrol_3_css = """    @keyframes torchPatrol3 {
-      0% { transform: translate(295px, 478px); opacity: 0; }
-      10% { opacity: 0.86; }
-      88% { opacity: 0.86; }
-      100% { transform: translate(585px, 464px); opacity: 0; }
+      0% { transform: translate(965px, 480px); opacity: 0; }
+      10% { opacity: 0.94; }
+      88% { opacity: 0.94; }
+      100% { transform: translate(1225px, 608px); opacity: 0; }
     }
     .torch-patrol-3 { animation: torchPatrol3 71s linear infinite -29s; }"""
-        flare_def = """    <linearGradient id="orthancRimFlareL" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#ff8c2e" stop-opacity="0.72"/>
-      <stop offset="55%" stop-color="#ff5e14" stop-opacity="0.34"/>
+        flare_def = """    <radialGradient id="orthancRimFlareL" cx="15%" cy="88%" r="82%">
+      <stop offset="0%" stop-color="#ff8c2e" stop-opacity="0.62"/>
+      <stop offset="44%" stop-color="#ff5e14" stop-opacity="0.26"/>
+      <stop offset="78%" stop-color="#b82406" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#b82406" stop-opacity="0"/>
-    </linearGradient>
-    <linearGradient id="orthancRimFlareR" x1="100%" y1="100%" x2="0%" y2="0%">
-      <stop offset="0%" stop-color="#ff8c2e" stop-opacity="0.72"/>
-      <stop offset="55%" stop-color="#ff5e14" stop-opacity="0.34"/>
+    </radialGradient>
+    <radialGradient id="orthancRimFlareR" cx="85%" cy="88%" r="82%">
+      <stop offset="0%" stop-color="#ff8c2e" stop-opacity="0.62"/>
+      <stop offset="44%" stop-color="#ff5e14" stop-opacity="0.26"/>
+      <stop offset="78%" stop-color="#b82406" stop-opacity="0.06"/>
       <stop offset="100%" stop-color="#b82406" stop-opacity="0"/>
-    </linearGradient>
+    </radialGradient>
     <radialGradient id="heatShimmerGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#ffb86c" stop-opacity="0.34"/>
-      <stop offset="58%" stop-color="#ff6a18" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#ffb86c" stop-opacity="0.28"/>
+      <stop offset="58%" stop-color="#ff6a18" stop-opacity="0.11"/>
       <stop offset="100%" stop-color="#ff4808" stop-opacity="0"/>
     </radialGradient>"""
         flare_css = """    @keyframes pitFlare1 {
-      0%, 74%, 100% { opacity: 0; transform: scale(0.92); }
-      80% { opacity: 0.56; transform: scale(1.06); }
-      85% { opacity: 0.76; transform: scale(1.12); }
-      93% { opacity: 0.24; transform: scale(1.02); }
+      0%, 74%, 100% { opacity: 0; transform: scale(0.94); }
+      80% { opacity: 0.54; transform: scale(1.04); }
+      85% { opacity: 0.74; transform: scale(1.08); }
+      93% { opacity: 0.22; transform: scale(1.01); }
     }
     @keyframes pitFlare2 {
-      0%, 76%, 100% { opacity: 0; transform: scale(0.92); }
-      82% { opacity: 0.52; transform: scale(1.05); }
-      87% { opacity: 0.72; transform: scale(1.10); }
-      94% { opacity: 0.20; transform: scale(1.00); }
+      0%, 76%, 100% { opacity: 0; transform: scale(0.94); }
+      82% { opacity: 0.50; transform: scale(1.03); }
+      87% { opacity: 0.70; transform: scale(1.07); }
+      94% { opacity: 0.18; transform: scale(1.00); }
     }
     @keyframes orthancRimFlare1 {
       0%, 74%, 100% { opacity: 0; }
@@ -569,22 +671,22 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       97% { transform: translate(14px, -126px) scale(0.20); opacity: 0; }
     }
     @keyframes heatShimmer {
-      0%, 100% { transform: translateY(4px) scaleY(0.88); opacity: 0.14; }
-      38% { transform: translateY(-4px) scaleY(1.12); opacity: 0.50; }
-      72% { transform: translateY(-10px) scaleY(0.96); opacity: 0.24; }
+      0%, 100% { transform: translateY(3px) scaleY(0.94); opacity: 0.10; }
+      42% { transform: translateY(-2px) scaleY(1.06); opacity: 0.28; }
+      76% { transform: translateY(-3px) scaleY(0.98); opacity: 0.16; }
     }
-    .pit-flare-1 { transform-box: fill-box; transform-origin: center; animation: pitFlare1 29s ease-in-out infinite -14s; }
-    .pit-flare-2 { transform-box: fill-box; transform-origin: center; animation: pitFlare2 41s ease-in-out infinite -23s; }
-    .orthanc-flare-1 { animation: orthancRimFlare1 29s ease-in-out infinite -14s; }
-    .orthanc-flare-2 { animation: orthancRimFlare2 41s ease-in-out infinite -23s; }
-    .flare-spark-1a { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstA 29s ease-out infinite -14s; }
-    .flare-spark-1b { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstB 29s ease-out infinite -14s; }
-    .flare-spark-1c { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstC 29s ease-out infinite -14s; }
-    .flare-spark-2a { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstA 41s ease-out infinite -23s; }
-    .flare-spark-2b { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstB 41s ease-out infinite -23s; }
-    .shimmer-a { transform-box: fill-box; transform-origin: center; animation: heatShimmer 2.93s ease-in-out infinite -0.7s; }
-    .shimmer-b { transform-box: fill-box; transform-origin: center; animation: heatShimmer 3.67s ease-in-out infinite -1.9s; }"""
-        patrol_3_rm = "\n      .torch-patrol-3 { transform: translate(430px, 472px); opacity: 0.78; }"
+    .pit-flare-1 { transform-box: fill-box; transform-origin: center; animation: pitFlare1 47s ease-in-out infinite -21.95s; }
+    .pit-flare-2 { transform-box: fill-box; transform-origin: center; animation: pitFlare2 67s ease-in-out infinite -14.29s; }
+    .orthanc-flare-1 { animation: orthancRimFlare1 47s ease-in-out infinite -21.95s; }
+    .orthanc-flare-2 { animation: orthancRimFlare2 67s ease-in-out infinite -14.29s; }
+    .flare-spark-1a { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstA 47s ease-out infinite -21.95s; }
+    .flare-spark-1b { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstB 47s ease-out infinite -21.95s; }
+    .flare-spark-1c { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstC 47s ease-out infinite -21.95s; }
+    .flare-spark-2a { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstA 67s ease-out infinite -14.29s; }
+    .flare-spark-2b { transform-box: fill-box; transform-origin: center; animation: flareSparkBurstB 67s ease-out infinite -14.29s; }
+    .shimmer-a { transform-box: fill-box; transform-origin: center; animation: heatShimmer 6.1s ease-in-out infinite -1.3s; }
+    .shimmer-b { transform-box: fill-box; transform-origin: center; animation: heatShimmer 7.9s ease-in-out infinite -3.7s; }"""
+        patrol_3_rm = "\n      .torch-patrol-3 { transform: translate(1110px, 550px); opacity: 0.86; }"
         flare_rm = "\n      .pit-flare-1, .pit-flare-2, .orthanc-flare-1, .orthanc-flare-2, .flare-spark-1a, .flare-spark-1b, .flare-spark-1c, .flare-spark-2a, .flare-spark-2b, .shimmer-a, .shimmer-b { opacity: 0; }"
         lightning_rm = "\n      .storm-flash-1, .storm-flash-2 { opacity: 0; }"
         ember_b_kf = (
@@ -606,21 +708,18 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
         )
         ember_rm_sel = ".ember-a, .ember-b" if is_home else ".ember-a"
 
-        mode_defs = f"""    <filter id="blurGlow" x="-90%" y="-40%" width="280%" height="180%">
-      <feGaussianBlur stdDeviation="6.5"/>
+        mode_defs = f"""    <filter id="pitMaskFeather" x="-10%" y="-10%" width="120%" height="120%">
+      <feGaussianBlur stdDeviation="5.5"/>
     </filter>
-    <filter id="blurTight" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="1.4"/>
-    </filter>
-    <filter id="stormCloud" x="-25%" y="-35%" width="150%" height="170%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.010 0.022" numOctaves="3" seed="23" result="rawNoise"/>
+    <filter id="smokeNoise" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.016 0.030" numOctaves="2" seed="11" result="rawNoise"/>
       <feColorMatrix in="rawNoise" type="matrix"
         values="0 0 0 0 0
                 0 0 0 0 0
                 0 0 0 0 0
-                3.2 0 0 0 -0.84" result="cloudAlpha"/>
-      <feComposite in="SourceGraphic" in2="cloudAlpha" operator="in" result="textured"/>
-      <feGaussianBlur in="textured" stdDeviation="1.8"/>
+                2.0 0 0 0 -0.35" result="smokeAlpha"/>
+      <feComposite in="SourceGraphic" in2="smokeAlpha" operator="in" result="textured"/>
+      <feGaussianBlur in="textured" stdDeviation="3.0"/>
     </filter>
 
     <!-- Sky Mask Cutting Out Orthanc's Obsidian Spire so Clouds & Lightning Stay Behind the Tower -->
@@ -629,16 +728,32 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       <path d="M 605 360 L 626 160 L 634 48 L 652 98 L 672 44 L 690 98 L 708 48 L 716 160 L 738 360 Z" fill="#000000"/>
     </mask>
 
-    <radialGradient id="darkCloudGrad" cx="50%" cy="48%" r="50%">
-      <stop offset="0%" stop-color="#090c12" stop-opacity="0.92"/>
-      <stop offset="55%" stop-color="#141a24" stop-opacity="0.74"/>
-      <stop offset="100%" stop-color="#1e2634" stop-opacity="0"/>
+    <!-- Soft-Feathered War-Pit Opening Mask so Molten Glows & Surges Stay Inside the Excavations -->
+    <mask id="warPitsMask" maskUnits="userSpaceOnUse" x="0" y="440" width="1344" height="316">
+      <rect x="0" y="440" width="1344" height="316" fill="#000000"/>
+      <g filter="url(#pitMaskFeather)" fill="#ffffff">
+        <!-- Front-left pit -->
+        <path d="M 300 638 Q 320 590 408 588 Q 496 592 516 638 Q 496 686 406 692 Q 320 684 300 638 Z"/>
+        <!-- Back-left pit -->
+        <path d="M 360 502 Q 380 468 446 466 Q 510 468 530 502 Q 510 534 446 536 Q 380 534 360 502 Z"/>
+        <!-- Front-right pit -->
+        <path d="M 824 642 Q 846 594 935 592 Q 1022 596 1044 642 Q 1022 690 935 694 Q 846 686 824 642 Z"/>
+        <!-- Back-right pit -->
+        <path d="M 774 505 Q 794 472 855 470 Q 916 472 936 505 Q 916 536 855 538 Q 794 536 774 505 Z"/>
+      </g>
+    </mask>
+
+    <radialGradient id="darkCloudGrad" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#0b0e16" stop-opacity="0.62"/>
+      <stop offset="56%" stop-color="#1e2838" stop-opacity="0.38"/>
+      <stop offset="82%" stop-color="#38475c" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#38475c" stop-opacity="0"/>
     </radialGradient>
-    <radialGradient id="smokeGrad" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#161a22" stop-opacity="0.82"/>
-      <stop offset="50%" stop-color="#1e232e" stop-opacity="0.46"/>
-      <stop offset="82%" stop-color="#161a22" stop-opacity="0.14"/>
-      <stop offset="100%" stop-color="#0b0c10" stop-opacity="0"/>
+    <radialGradient id="smokeGrad" cx="50%" cy="56%" r="50%">
+      <stop offset="0%" stop-color="#7c5b46" stop-opacity="0.64"/>
+      <stop offset="46%" stop-color="#524846" stop-opacity="0.38"/>
+      <stop offset="78%" stop-color="#36363c" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#181a22" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="forgeRimWash" cx="50%" cy="54%" r="50%">
       <stop offset="0%" stop-color="#ff6a18" stop-opacity="0.54"/>
@@ -652,10 +767,11 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       <stop offset="100%" stop-color="#3a0400" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="forgeThroat" cx="50%" cy="52%" r="50%">
-      <stop offset="0%" stop-color="#fff0b8" stop-opacity="0.96"/>
-      <stop offset="36%" stop-color="#ffb84d" stop-opacity="0.68"/>
-      <stop offset="74%" stop-color="#ff6a18" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#a61e04" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#fff0b8" stop-opacity="0.92"/>
+      <stop offset="28%" stop-color="#ffca66" stop-opacity="0.64"/>
+      <stop offset="58%" stop-color="#ff7a1c" stop-opacity="0.24"/>
+      <stop offset="84%" stop-color="#b82806" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#7a1400" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="smokeUnderlit" cx="50%" cy="78%" r="54%">
       <stop offset="0%" stop-color="#ff7e28" stop-opacity="0.46"/>
@@ -701,18 +817,18 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       84% {{ opacity: {pit_c_hi[3]:.2f}; }}
     }}
     @keyframes foundrySmokeA {{
-      0% {{ transform: translate(0px, 0px) scale(0.58); opacity: 0; }}
-      18% {{ opacity: 0.72; }}
-      42% {{ transform: translate(-10px, -64px) scale(1.18); opacity: 0.56; }}
-      74% {{ transform: translate(22px, -128px) scale(1.76); opacity: 0.30; }}
-      100% {{ transform: translate(42px, -178px) scale(2.22); opacity: 0; }}
+      0% {{ transform: translate(0px, 0px) scale(0.62); opacity: 0; }}
+      18% {{ opacity: 0.78; }}
+      44% {{ transform: translate(-8px, -88px) scale(1.32); opacity: 0.62; }}
+      76% {{ transform: translate(22px, -176px) scale(2.02); opacity: 0.34; }}
+      100% {{ transform: translate(40px, -252px) scale(2.55); opacity: 0; }}
     }}
     @keyframes foundrySmokeB {{
-      0% {{ transform: translate(0px, 0px) scale(0.62); opacity: 0; }}
-      20% {{ opacity: 0.66; }}
-      46% {{ transform: translate(18px, -72px) scale(1.24); opacity: 0.50; }}
-      76% {{ transform: translate(8px, -132px) scale(1.82); opacity: 0.26; }}
-      100% {{ transform: translate(34px, -172px) scale(2.18); opacity: 0; }}
+      0% {{ transform: translate(0px, 0px) scale(0.66); opacity: 0; }}
+      20% {{ opacity: 0.72; }}
+      48% {{ transform: translate(18px, -96px) scale(1.38); opacity: 0.56; }}
+      78% {{ transform: translate(8px, -182px) scale(2.06); opacity: 0.30; }}
+      100% {{ transform: translate(34px, -244px) scale(2.48); opacity: 0; }}
     }}
     @keyframes emberRiseA {{
       0% {{ transform: translate(0px, 0px) scale(0.7); opacity: 0; }}
@@ -742,10 +858,10 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       74%, 88% {{ transform: scaleY(0.86); }}
     }}
     @keyframes pitThroat {{
-      0%, 100% {{ opacity: 0.62; transform: scale(0.94); }}
-      34% {{ opacity: 1; transform: scale(1.09); }}
-      62% {{ opacity: 0.70; transform: scale(0.97); }}
-      82% {{ opacity: 0.96; transform: scale(1.05); }}
+      0%, 100% {{ opacity: 0.80; transform: scale(0.98); }}
+      34% {{ opacity: 0.96; transform: scale(1.03); }}
+      62% {{ opacity: 0.84; transform: scale(0.99); }}
+      82% {{ opacity: 0.94; transform: scale(1.02); }}
     }}
     @keyframes smokeBounce {{
       0%, 100% {{ opacity: 0.48; transform: translateY(2px) scale(0.96); }}
@@ -769,18 +885,18 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       100% {{ transform: translate(532px, 544px); opacity: 0; }}
     }}
     @keyframes torchPatrol2 {{
-      0% {{ transform: translate(742px, 556px); opacity: 0; }}
+      0% {{ transform: translate(738px, 556px); opacity: 0; }}
       12% {{ opacity: 0.92; }}
-      55% {{ transform: translate(818px, 610px); opacity: 0.92; }}
+      55% {{ transform: translate(750px, 612px); opacity: 0.92; }}
       88% {{ opacity: 0.88; }}
-      100% {{ transform: translate(768px, 696px); opacity: 0; }}
+      100% {{ transform: translate(734px, 686px); opacity: 0; }}
     }}
     .cloud-1 {{ animation: cloudFloat 149s linear infinite -29s; }}
     .cloud-2 {{ animation: cloudFloat 179s linear infinite -97s; }}
     .pit-a {{ animation: pitA 5.3s ease-in-out infinite; }}
     .pit-b {{ animation: pitB 6.7s ease-in-out infinite; }}
     .pit-c {{ animation: pitC 5.9s ease-in-out infinite; }}
-    .pit-throat {{ transform-box: fill-box; transform-origin: center; animation: pitThroat 1.97s ease-in-out infinite; }}
+    .pit-throat {{ transform-box: fill-box; transform-origin: center; animation: pitThroat 4.3s ease-in-out infinite; }}
     .smoke-bounce {{ transform-box: fill-box; transform-origin: center; animation: smokeBounce 5.3s ease-in-out infinite; }}
     .foundry-smoke-a {{ animation: foundrySmokeA 21.1s ease-out infinite; }}
     .foundry-smoke-b {{ animation: foundrySmokeB 27.1s ease-out infinite; }}
@@ -804,27 +920,25 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       .smoke-bounce {{ opacity: 0.54; transform: none; }}
       .cloud-1 {{ transform: translateX(180px); opacity: 0.78; }}
       .cloud-2 {{ transform: translateX(760px); opacity: 0.65; }}
-      .foundry-smoke-a, .foundry-smoke-b {{ transform: translate(12px, -64px) scale(1.25); opacity: 0.28; }}
+      .foundry-smoke-a, .foundry-smoke-b {{ transform: translate(16px, -96px) scale(1.45); opacity: 0.42; }}
       .crebain-a {{ transform: translate(-42px, -6px) scale(0.95); opacity: 0.85; }}
       .crebain-b {{ transform: translate(54px, 4px) scale(0.92); opacity: 0.80; }}
       .torch-patrol-1 {{ transform: translate(612px, 622px); opacity: 0.88; }}
-      .torch-patrol-2 {{ transform: translate(792px, 598px); opacity: 0.84; }}{patrol_3_rm}{flare_rm}{lightning_rm}
+      .torch-patrol-2 {{ transform: translate(748px, 604px); opacity: 0.84; }}{patrol_3_rm}{flare_rm}{lightning_rm}
       {ember_rm_sel} {{ opacity: 0; }}
     }}"""
 
         mode_fx = f"""{lightning_fx}
-    <!-- 2. Brooding Storm Clouds Drifting Behind Orthanc (filter on static inner groups) -->
+    <!-- 2. Brooding Storm Clouds Drifting Behind Orthanc (gradient-softened multi-lobe, zero filter cost) -->
     <g id="storm-clouds" mask="url(#behindOrthancMask)">
       <g class="cloud-1">
-        <g filter="url(#stormCloud)">
-          <ellipse cx="180" cy="96" rx="240" ry="52" fill="url(#darkCloudGrad)"/>
-          <ellipse cx="320" cy="78" rx="180" ry="44" fill="url(#darkCloudGrad)" opacity="0.82"/>
-        </g>
+        <ellipse cx="140" cy="94" rx="185" ry="30" fill="url(#darkCloudGrad)"/>
+        <ellipse cx="260" cy="80" rx="150" ry="26" fill="url(#darkCloudGrad)" opacity="0.86"/>
+        <ellipse cx="360" cy="96" rx="130" ry="22" fill="url(#darkCloudGrad)" opacity="0.72"/>
       </g>
       <g class="cloud-2">
-        <g filter="url(#stormCloud)">
-          <ellipse cx="160" cy="142" rx="210" ry="42" fill="url(#darkCloudGrad)" opacity="0.78"/>
-        </g>
+        <ellipse cx="135" cy="138" rx="165" ry="24" fill="url(#darkCloudGrad)" opacity="0.80"/>
+        <ellipse cx="245" cy="128" rx="125" ry="20" fill="url(#darkCloudGrad)" opacity="0.68"/>
       </g>
     </g>
 
@@ -841,45 +955,54 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     else:
         calm_birds_cls = "" if is_home else ' class="calm-hide"'
         birds_fx = f"""
-    <!-- 2b. High Gliding Birds Soaring Across the Mountain Sky -->
-    <g id="day-birds" opacity="0.72"{calm_birds_cls}>
+    <!-- 2b. High Soaring Mountain Birds & Distant Flock (masked behind Orthanc) -->
+    <g id="day-birds" mask="url(#behindOrthancMask)" opacity="0.76"{calm_birds_cls}>
       {build_day_birds()}
     </g>"""
         birds_css = """    @keyframes glideBird1 {
-      0% { transform: translate(-40px, 6px); opacity: 0; }
-      10% { opacity: 0.85; }
-      52% { transform: translate(680px, -16px); opacity: 0.88; }
+      0% { transform: translate(-40px, 8px); opacity: 0; }
+      10% { opacity: 0.86; }
+      52% { transform: translate(680px, -18px); opacity: 0.90; }
       90% { opacity: 0.80; }
       100% { transform: translate(1390px, -4px); opacity: 0; }
     }
     @keyframes glideBird2 {
-      0% { transform: translate(1390px, -8px); opacity: 0; }
-      12% { opacity: 0.78; }
-      54% { transform: translate(640px, 12px); opacity: 0.82; }
-      88% { opacity: 0.72; }
+      0% { transform: translate(1390px, -10px); opacity: 0; }
+      12% { opacity: 0.80; }
+      54% { transform: translate(640px, 12px); opacity: 0.84; }
+      88% { opacity: 0.74; }
       100% { transform: translate(-40px, -2px); opacity: 0; }
     }
     @keyframes glideBird3 {
       0% { transform: translate(-40px, -4px); opacity: 0; }
-      12% { opacity: 0.68; }
-      50% { transform: translate(710px, 10px); opacity: 0.72; }
-      88% { opacity: 0.64; }
+      12% { opacity: 0.70; }
+      50% { transform: translate(710px, 10px); opacity: 0.76; }
+      88% { opacity: 0.66; }
       100% { transform: translate(1390px, -10px); opacity: 0; }
     }
-    @keyframes dayWing {
-      0%, 100% { transform: scaleY(1); }
-      22% { transform: scaleY(0.38); }
-      44% { transform: scaleY(0.95); }
-      65%, 90% { transform: scaleY(0.88); }
+    @keyframes glideFlock {
+      0% { transform: translate(-70px, 10px); opacity: 0; }
+      12% { opacity: 0.72; }
+      54% { transform: translate(690px, -14px); opacity: 0.78; }
+      88% { opacity: 0.66; }
+      100% { transform: translate(1410px, 2px); opacity: 0; }
     }
-    .glide-bird-1 { animation: glideBird1 43s linear infinite -9s; }
-    .glide-bird-2 { animation: glideBird2 53s linear infinite -27s; }
-    .glide-bird-3 { animation: glideBird3 61s linear infinite -41s; }
-    .day-wing { transform-box: fill-box; transform-origin: center; animation: dayWing 1.27s ease-in-out infinite; }"""
+    @keyframes dayWing {
+      0%, 72%, 100% { transform: scaleY(1); }
+      79% { transform: scaleY(0.42); }
+      86% { transform: scaleY(0.96); }
+      93% { transform: scaleY(0.62); }
+    }
+    .glide-bird-1 { animation: glideBird1 47s linear infinite -11s; }
+    .glide-bird-2 { animation: glideBird2 59s linear infinite -31s; }
+    .glide-bird-3 { animation: glideBird3 67s linear infinite -45s; }
+    .glide-flock { animation: glideFlock 73s linear infinite -18s; }
+    .day-wing { transform-box: fill-box; transform-origin: center; animation: dayWing 7.9s ease-in-out infinite; }"""
         birds_rm = """
       .glide-bird-1 { transform: translate(420px, -8px); opacity: 0.75; }
       .glide-bird-2 { transform: translate(860px, 6px); opacity: 0.70; }
-      .glide-bird-3 { transform: translate(580px, 4px); opacity: 0.62; }"""
+      .glide-bird-3 { transform: translate(580px, 4px); opacity: 0.62; }
+      .glide-flock { transform: translate(310px, -4px); opacity: 0.60; }"""
         moth_b_kf = (
             """
     @keyframes mothB {
@@ -910,15 +1033,15 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
         )
         pollen_rm_sel = ".pollen-a, .pollen-b" if is_home else ".pollen-a"
 
-        mode_defs = f"""    <filter id="stormCloud" x="-25%" y="-35%" width="150%" height="170%" color-interpolation-filters="sRGB">
-      <feTurbulence type="fractalNoise" baseFrequency="0.010 0.022" numOctaves="3" seed="23" result="rawNoise"/>
+        mode_defs = f"""    <filter id="dayCloud" x="-25%" y="-45%" width="150%" height="190%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.006 0.018" numOctaves="2" seed="17" result="rawNoise"/>
       <feColorMatrix in="rawNoise" type="matrix"
         values="0 0 0 0 0
                 0 0 0 0 0
                 0 0 0 0 0
-                3.2 0 0 0 -0.84" result="cloudAlpha"/>
+                2.2 0 0 0 -0.55" result="cloudAlpha"/>
       <feComposite in="SourceGraphic" in2="cloudAlpha" operator="in" result="textured"/>
-      <feGaussianBlur in="textured" stdDeviation="1.8"/>
+      <feGaussianBlur in="textured" stdDeviation="4.0"/>
     </filter>
     <filter id="dayRichness" color-interpolation-filters="sRGB">
       <feColorMatrix type="saturate" values="1.20" result="sat"/>
@@ -935,17 +1058,44 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
       <path d="M 605 360 L 626 160 L 634 48 L 652 98 L 672 44 L 690 98 L 708 48 L 716 160 L 738 360 Z" fill="#000000"/>
     </mask>
 
-    <radialGradient id="dayCloudGrad" cx="50%" cy="44%" r="50%">
-      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.90"/>
-      <stop offset="52%" stop-color="#eef3f8" stop-opacity="0.72"/>
-      <stop offset="100%" stop-color="#d2e0ee" stop-opacity="0"/>
+    <radialGradient id="dayCloudGrad" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#fff4e6" stop-opacity="0.56"/>
+      <stop offset="56%" stop-color="#f3e6d6" stop-opacity="0.30"/>
+      <stop offset="86%" stop-color="#e8dccb" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#e8dccb" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="daySunbeamCross" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fff3d2" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#fff1c8" stop-opacity="0.16"/>
+      <stop offset="52%" stop-color="#fff6db" stop-opacity="0.22"/>
+      <stop offset="72%" stop-color="#ffeab8" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#ffe2a4" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="daySunbeamVert" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.12"/>
+      <stop offset="28%" stop-color="#ffffff" stop-opacity="0.95"/>
+      <stop offset="76%" stop-color="#ffffff" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="daySunbeamMask" maskUnits="userSpaceOnUse" x="0" y="0" width="1344" height="756">
+      <rect x="0" y="0" width="1344" height="660" fill="url(#daySunbeamVert)"/>
+    </mask>
+    <radialGradient id="valleyMistGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff7ea" stop-opacity="0.28"/>
+      <stop offset="56%" stop-color="#e8e2d6" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#d8d2c6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gardenBreezeGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff5cc" stop-opacity="0.44"/>
+      <stop offset="56%" stop-color="#e8dc9c" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#c8be7c" stop-opacity="0"/>
     </radialGradient>
 {surface_grad}"""
 
         mode_style = f"""    @keyframes cloudFloat {{
       0% {{ transform: translateX(-340px); opacity: 0; }}
-      10% {{ opacity: 0.88; }}
-      88% {{ opacity: 0.88; }}
+      10% {{ opacity: 0.62; }}
+      88% {{ opacity: 0.62; }}
       100% {{ transform: translateX(1420px); opacity: 0; }}
     }}
     @keyframes mothA {{
@@ -969,36 +1119,116 @@ def render_svg(b64_img: str, variant: str, surface: str) -> str:
     .cloud-2 {{ animation: cloudFloat 179s linear infinite -97s; }}
     .moth-a {{ animation: mothA 16.9s ease-in-out infinite; }}{moth_b_cls}
     .moth-flap {{ transform-box: fill-box; transform-origin: center; animation: mothFlap 0.33s ease-in-out infinite; }}
+    @keyframes dayBeamA {{
+      0%, 100% {{ opacity: 0.42; }}
+      48% {{ opacity: 0.92; }}
+    }}
+    @keyframes dayBeamB {{
+      0%, 100% {{ opacity: 0.50; }}
+      54% {{ opacity: 0.95; }}
+    }}
+    @keyframes valleyMistDrift {{
+      0%, 100% {{ transform: translateX(-34px); opacity: 0.48; }}
+      50% {{ transform: translateX(42px); opacity: 0.88; }}
+    }}
+    @keyframes petalFallA {{
+      0% {{ transform: translate(0px, 0px) rotate(-12deg) scale(0.8); opacity: 0; }}
+      16% {{ opacity: 0.86; }}
+      52% {{ transform: translate(42px, 16px) rotate(32deg) scale(1.0); opacity: 0.78; }}
+      84% {{ transform: translate(78px, 34px) rotate(-18deg) scale(0.88); opacity: 0.42; }}
+      100% {{ transform: translate(102px, 46px) rotate(14deg) scale(0.7); opacity: 0; }}
+    }}
+    @keyframes petalFallB {{
+      0% {{ transform: translate(0px, 0px) rotate(15deg) scale(0.75); opacity: 0; }}
+      18% {{ opacity: 0.82; }}
+      54% {{ transform: translate(36px, 22px) rotate(-26deg) scale(0.98); opacity: 0.74; }}
+      86% {{ transform: translate(68px, 40px) rotate(22deg) scale(0.84); opacity: 0.36; }}
+      100% {{ transform: translate(92px, 54px) rotate(-10deg) scale(0.68); opacity: 0; }}
+    }}
+    @keyframes breezeWaveA {{
+      0% {{ transform: translateX(-95px) scaleX(0.92); opacity: 0; }}
+      24% {{ opacity: 0.88; }}
+      74% {{ opacity: 0.74; }}
+      100% {{ transform: translateX(130px) scaleX(1.08); opacity: 0; }}
+    }}
+    @keyframes breezeWaveB {{
+      0% {{ transform: translateX(-85px) scaleX(0.94); opacity: 0; }}
+      28% {{ opacity: 0.82; }}
+      72% {{ opacity: 0.70; }}
+      100% {{ transform: translateX(120px) scaleX(1.06); opacity: 0; }}
+    }}
+    .day-beam-a {{ animation: dayBeamA 19.3s ease-in-out infinite; }}
+    .day-beam-b {{ animation: dayBeamB 27.1s ease-in-out infinite -9.4s; }}
+    .valley-mist-a {{ animation: valleyMistDrift 43s ease-in-out infinite -7s; }}
+    .valley-mist-b {{ animation: valleyMistDrift 53s ease-in-out infinite -26s; }}
+    .petal-a {{ transform-box: fill-box; transform-origin: center; animation: petalFallA 15.7s ease-in-out infinite; }}
+    .petal-b {{ transform-box: fill-box; transform-origin: center; animation: petalFallB 18.3s ease-in-out infinite; }}
+    .breeze-a {{ transform-box: fill-box; transform-origin: center; animation: breezeWaveA 16.7s ease-in-out infinite; }}
+    .breeze-b {{ transform-box: fill-box; transform-origin: center; animation: breezeWaveB 19.9s ease-in-out infinite; }}
     .pollen-a {{ transform-box: fill-box; transform-origin: center; animation: pollenDriftA 19.7s ease-in-out infinite; }}{pollen_b_cls}
 {birds_css}
 
     @media (prefers-reduced-motion: reduce) {{
       * {{ animation: none !important; }}
-      .cloud-1 {{ transform: translateX(180px); opacity: 0.78; }}
-      .cloud-2 {{ transform: translateX(780px); opacity: 0.68; }}
+      .cloud-1 {{ transform: translateX(180px); opacity: 0.50; }}
+      .cloud-2 {{ transform: translateX(780px); opacity: 0.44; }}
+      .day-beam-a, .day-beam-b {{ opacity: 0.56; }}
+      .valley-mist-a, .valley-mist-b {{ opacity: 0.52; transform: none; }}
+      .petal-a, .petal-b, .breeze-a, .breeze-b {{ opacity: 0; }}
       {pollen_rm_sel} {{ opacity: 0.45; }}{birds_rm}
     }}"""
 
+        day_cloud_op = "0.45" if is_home else "0.38"
         mode_fx = f"""
-    <!-- 2. Soft Mountain Clouds Drifting Behind Orthanc (filter on static inner groups) -->
-    <g id="day-clouds" mask="url(#behindOrthancMask)">
+    <!-- 2. Wispy Warm-Tinted Mountain Clouds Drifting Behind Orthanc (filter on static inner groups) -->
+    <g id="day-clouds" mask="url(#behindOrthancMask)" opacity="{day_cloud_op}">
       <g class="cloud-1">
-        <g filter="url(#stormCloud)">
-          <ellipse cx="170" cy="92" rx="165" ry="36" fill="url(#dayCloudGrad)"/>
-          <ellipse cx="235" cy="76" rx="110" ry="38" fill="url(#dayCloudGrad)"/>
+        <g filter="url(#dayCloud)">
+          <ellipse cx="90" cy="96" rx="95" ry="15" fill="url(#dayCloudGrad)"/>
+          <ellipse cx="165" cy="84" rx="135" ry="20" fill="url(#dayCloudGrad)"/>
+          <ellipse cx="235" cy="76" rx="108" ry="18" fill="url(#dayCloudGrad)"/>
+          <ellipse cx="295" cy="92" rx="115" ry="14" fill="url(#dayCloudGrad)"/>
+          <ellipse cx="190" cy="100" rx="125" ry="12" fill="url(#dayCloudGrad)"/>
         </g>
       </g>
       <g class="cloud-2">
-        <g filter="url(#stormCloud)">
-          <ellipse cx="150" cy="148" rx="135" ry="28" fill="url(#dayCloudGrad)" opacity="0.86"/>
+        <g filter="url(#dayCloud)">
+          <ellipse cx="82" cy="150" rx="84" ry="12" fill="url(#dayCloudGrad)"/>
+          <ellipse cx="150" cy="140" rx="122" ry="17" fill="url(#dayCloudGrad)"/>
+          <ellipse cx="218" cy="134" rx="96" ry="15" fill="url(#dayCloudGrad)"/>
+          <ellipse cx="272" cy="148" rx="92" ry="11" fill="url(#dayCloudGrad)"/>
+          <ellipse cx="165" cy="154" rx="105" ry="11" fill="url(#dayCloudGrad)"/>
         </g>
       </g>
     </g>{birds_fx}
 
-    <!-- 3. Sunlit Orchard Pollen Motes -->
+    <!-- 2c. Gentle Mountain Valley Mist Behind the Ring of Isengard (masked behind Orthanc) -->
+    <g id="valley-mist" mask="url(#behindOrthancMask)" opacity="{"0.88" if is_home else "0.52"}" style="mix-blend-mode:screen">
+      <ellipse cx="385" cy="316" rx="195" ry="26" fill="url(#valleyMistGrad)" class="valley-mist-a"/>
+      <ellipse cx="945" cy="322" rx="185" ry="24" fill="url(#valleyMistGrad)" class="valley-mist-b"/>
+    </g>
+
+    <!-- 2d. Feathered Golden Afternoon Sunbeams Slanting Across the Valley -->
+    <g id="day-sunbeams" mask="url(#daySunbeamMask)" opacity="{"0.84" if is_home else "0.48"}" style="mix-blend-mode:screen">
+      <g transform="translate(210,-20) rotate(-26)">
+        <rect x="0" y="0" width="210" height="720" fill="url(#daySunbeamCross)" class="day-beam-a"/>
+      </g>
+      <g transform="translate(470,-30) rotate(-24)">
+        <rect x="0" y="0" width="240" height="740" fill="url(#daySunbeamCross)" class="day-beam-b"/>
+      </g>
+      <g transform="translate(820,-20) rotate(-22)">
+        <rect x="0" y="0" width="190" height="680" fill="url(#daySunbeamCross)" class="day-beam-a" style="animation-delay:-6.2s"/>
+      </g>
+    </g>
+
+    <!-- 2e. Sunlit Breeze Waves Across the Pre-War Gardens -->
+    {build_day_garden_breeze(is_home)}
+
+    <!-- 3. Sunlit Orchard Pollen Motes & Drifting Blossom Petals -->
     <g id="orchard-pollen">
       {build_orchard_pollen(is_home)}
     </g>
+    {build_day_orchard_petals(is_home)}
 
     <!-- 4. Pale Garden Moths Fluttering Through the Pre-War Orchards -->
     <g id="garden-moths">
